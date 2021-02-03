@@ -123,6 +123,20 @@ Returns a list of remaining rows, containing no more than `size` rows, used to p
 
 The default for cursor.arraysize is 1 which is no different than calling fetchone().
 
+Do not include the `size=` keyword when calling this method with an ad-hoc array size. Simply use
+
+``` python
+rows = crsr.fetchmany(3)
+```
+
+because
+
+``` python
+rows = crsr.fetchmany(size=3)
+```
+
+will throw "TypeError: fetchmany() takes no keyword arguments"
+
 A ProgrammingError exception is raised if no SQL has been executed or if it did not return a result set (e.g. was not a SELECT statement).
 
 ### commit()
