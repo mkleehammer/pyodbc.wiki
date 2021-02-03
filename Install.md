@@ -10,7 +10,9 @@ from a Windows DOS prompt or Unix shell, but don't forget the pre-requisites des
 
 ### Installing on Windows
 
-Make sure you have the appropriate C++ compiler on your PC before installing pyodbc. Otherwise, on `import pyodbc`, you will probably get the error "ImportError: DLL load failed: The specified module could not be found.". Check your C++ compilers by pressing Start then typing "Apps & features". In the subsequent window, search for apps named "Microsoft Visual C++".
+Try `pip install pyodbc` first. It should "just work" in the vast majority of cases.
+
+If for some reason you need to build pyodbc from source then make sure you have the appropriate C++ compiler on your PC. Otherwise, on `import pyodbc`, you will probably get the error "ImportError: DLL load failed: The specified module could not be found.". Check your C++ compilers by pressing Start then typing "Apps & features". In the subsequent window, search for apps named "Microsoft Visual C++".
 
 | pyodbc Version | Visual C++ Compiler | Installation |
 |:--------------:| ------------------- | ------------ |
