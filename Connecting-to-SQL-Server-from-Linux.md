@@ -89,3 +89,24 @@ Note also that
 2. Current versions of FreeTDS ODBC do not support some features like `fast_executemany` and table-valued parameters (TVPs).
 
 3. Using pyodbc with FreeTDS is not officially supported by Microsoft, whereas using pyodbc with "ODBC Driver xx for SQL Server" *is* officially supported.
+
+# Connecting to servers with access tokens
+
+Some SQL server instances have the ability to require access tokens, for example Azure SQL can require Azure AD access tokens. In order to do this, the access token must be converted into an [AccessToken struct](https://docs.microsoft.com/en-us/sql/connect/odbc/using-azure-active-directory?view=sql-server-ver15#authenticating-with-an-access-token). Note that when using access tokens, the connection string cannot contain the keywords `UID`, `PWD`, `Authentictaion`, or `Trusted_Connection`.
+
+An example for getting a token for Azure SQL follows:
+
+    import struct
+    from azure import identity
+
+    azure_credential = identity.DefaultAzureCredential()
+    
+    token_bytes = credential.get_token('https://database.windows.net/').token.encode('utf-16-le')
+    token_struct = struct.pack(f'<I{len(token_bytes)}s', len(token_bytes), token_bytes)
+
+This (or any other access token) can be used to generate a pyodbc connection with:
+
+    SQL_COPT_SS_ACCESS_TOKEN = 1256  # This connection option is defined by microsoft in msodbcsql.h
+    cnxn = pyodbc.connect(connection_string, attrs_before={SQL_COPT_SS_ACCESS_TOKEN: token_struct})
+
+Note that the access tokens typically have a fairly short expiry window, so it is encouraged to get a new token for any new new connections opened.
