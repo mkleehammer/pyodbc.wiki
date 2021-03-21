@@ -20,18 +20,28 @@ On the "Tracing" tab, click the "Start Tracing Now" button. Details of subsequen
 
 ![Windows ODBC Administrator](https://i.stack.imgur.com/29vY0.png)
 
-### Linux
+### unixODBC (the more common driver manager for Linux)
 
-To enable ODBC tracing under Linux (unixODBC), add an `[ODBC]` section to `odbcinst.ini` and include the following two lines:
+To enable ODBC tracing with unixODBC, add an `[ODBC]` section to `odbcinst.ini` and include the following two lines:
 
 ```
 [ODBC]
 Trace = yes
-TraceFile = /tmp/odbctrace.txt
+TraceFile = /tmp/odbctrace.log
 ```
 
-NOTE: A [bug](https://github.com/lurcher/unixODBC/pull/14) in unixODBC 2.3.6 and earlier can interfere with logging under some ODBC drivers (e.g., "ODBC Driver 17 for SQL Server"). Check your installed version of unixODBC with the `odbcinst -j` command and upgrade if necessary.
+NOTE: A [bug](https://github.com/lurcher/unixODBC/pull/14) in unixODBC 2.3.6 and earlier can interfere with logging under some ODBC drivers. If you are having difficulty generating a trace log then check your installed version of unixODBC with the `odbcinst -j` command and upgrade if necessary.
 
+
+### iODBC (often used with macOS)
+
+To enable ODBC tracing with iODBC, add an `[ODBC]` section to `odbc.ini` (not `odbcinst.ini`) and include the following two lines:
+
+```
+[ODBC]
+Trace = 1
+TraceFile = /tmp/odbctrace.log
+```
 
 ### General Notes
 
