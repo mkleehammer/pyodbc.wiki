@@ -80,7 +80,7 @@ pip3 install --user pyodbc
 Similar to Fedora, the following packages were required after a clean install of OpenSUSE Leap 42.3
 
 ~~~
-sudo zypper install gcc-c++ python3-devel unixODBC-devel
+sudo zypper install gcc-c++ python3-devel python3-pip unixODBC-devel
 pip3 install --user pyodbc
 ~~~
 
