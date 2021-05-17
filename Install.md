@@ -26,16 +26,14 @@ Binary wheels for MacOSX are [published](https://pypi.org/project/pyodbc/#files)
 
 ### Installing on Linux
 
-When installing pyodbc on Linux, `pip` will download and compile the pyodbc source code. This requires that some related components and source files be available for the compile to succeed. 
+When installing pyodbc on Linux, `pip` will download and compile the pyodbc source code. Some related components and source files must be available for the compile to succeed. 
 
 #### Ubuntu 18.04
 
 On Ubuntu systems, all you need to do is run
 
 ~~~
-sudo apt install python3-pip
-sudo apt install unixodbc-dev
-sudo apt install python3-dev
+sudo apt install python3-pip python3-dev unixodbc-dev
 pip3 install --user pyodbc
 ~~~
 
@@ -45,9 +43,8 @@ Similar to Ubuntu, you need to install `unixodbc-dev`, but you will also need to
 
 ~~~
 apt-get update
-apt-get install g++
-apt-get install unixodbc-dev
-pip install pyodbc
+apt-get install g++ unixodbc-dev
+pip install --user pyodbc
 ~~~
 
 #### CentOS 7
@@ -93,5 +90,13 @@ Amazon Linux 2 is similar to Red Hat and CentOS
 sudo yum install gcc-c++ python3-devel unixODBC-devel
 # replace <release_num> with the current release
 sudo ln -s /usr/libexec/gcc/x86_64-amazon-linux/<release_num>/cc1plus /usr/bin/
+pip3 install --user pyodbc
+~~~
+
+#### Alpine Linux
+
+~~~
+apk add python3 python3-dev g++ unixodbc-dev
+python3 -m ensurepip
 pip3 install --user pyodbc
 ~~~
