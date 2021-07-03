@@ -61,7 +61,11 @@ brew install unixodbc
 #### Other
 To build on other operating systems, use the gcc compiler.
 
-On Linux, pyodbc is typically built using the unixODBC headers, so you will need unixODBC and its headers installed. On a RedHat/CentOS/Fedora box, this means you would need to install unixODBC-devel:
+On Linux, pyodbc is typically built using the unixODBC headers, so you will need unixODBC and its headers installed. 
+
+On Ubuntu and Debian based systems: `sudo apt install python3-dev unixodbc-dev`
+
+On a RedHat/CentOS/Fedora box, this means you would need to install unixODBC-devel:
 
 `yum install unixODBC-devel`
 
