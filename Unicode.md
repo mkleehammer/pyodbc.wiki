@@ -102,6 +102,10 @@ When using [Exasol](http://www.exasol.com/) you need to set the encoding for all
     cnxn.setdecoding(pyodbc.SQL_WMETADATA, encoding='utf-8')
     cnxn.setencoding(encoding='utf-8')
 
+#### Netezza
+
+See [Connecting to Netezza](https://github.com/mkleehammer/pyodbc/wiki/Connecting-to-Netezza)
+
 
 ## Details
 
