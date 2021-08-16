@@ -69,6 +69,10 @@ Connecting to the server is then done like this:
 
     pyodbc.connect('DSN=MSSQLServerDatabase;UID=myuid;PWD=mypwd')
 
+Alternatively, if your password contains special characters, you can use:
+
+    pyodbc.connect('DSN=MSSQLServerDatabase;UID=myuid', password="secret{}();'asdfoinea}{")
+
 ### OS-specific notes:
 
 #### CentOS
