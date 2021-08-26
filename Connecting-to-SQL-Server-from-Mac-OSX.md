@@ -1,4 +1,4 @@
-The following instructions assume you already have a SQL Server database running somewhere that your Mac has network access to.  Just FYI, Microsoft's instructions for installing the latest drivers are [here](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/installing-the-microsoft-odbc-driver-for-sql-server).
+The following instructions assume you already have a SQL Server database running somewhere that your Mac has access to.  Microsoft's instructions for installing the latest drivers are [here](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/install-microsoft-odbc-driver-sql-server-macos).
 
 #### Install FreeTDS and unixODBC
 
@@ -19,7 +19,7 @@ host = mssqlhost.xyz.com
 port = 1433
 tds version = 7.3
 ```
-There are other key/value pairs that can be added but this shouldn't usually be necessary, see [here](http://www.freetds.org/userguide/freetdsconf.htm) for details. The `host` parameter should be either the network name (or IP address) of the database server, or "localhost" if SQL Server is running directly on your Mac (e.g. using [Docker](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-setup-docker)).  A TDS version of 7.3 should be OK for SQL Server 2008 and newer, but bear in mind you might need a different value for older versions of SQL Server.  For more information on TDS protocol versions see [Choosing a TDS protocol version](http://www.freetds.org/userguide/choosingtdsprotocol.htm).  Do not use TDS versions 8.0 or 9.0 though.  Oddly, they are not newer than version 7.4.  They are actually obsolete aliases for older TDS versions and their use is discouraged.
+There are other key/value pairs that can be added but this shouldn't usually be necessary, see [here](http://www.freetds.org/userguide/freetdsconf.html) for details. The `host` parameter should be either the network name (or IP address) of the database server, or "localhost" if SQL Server is running directly on your Mac (e.g. using [Docker](https://docs.microsoft.com/en-us/sql/linux/quickstart-install-connect-docker)).  A TDS version of 7.3 should be OK for SQL Server 2008 and newer, but bear in mind you might need a different value for older versions of SQL Server.  For more information on TDS protocol versions see [Choosing a TDS protocol version](https://www.freetds.org/userguide/ChoosingTdsProtocol.html).  Do not use TDS versions 8.0 or 9.0 though, which are essentially obsolete aliases for versions 7.1 and 7.2.  Their use is discouraged.
 
 Test the connection using the `tsql` utility, e.g. `tsql -S MYMSSQL -U myuser -P mypassword`.  If this works, you should see the following:
 
@@ -33,7 +33,7 @@ At this point you can run SQL queries, e.g. "SELECT @@VERSION" but you'll need t
 
 #### Edit the odbcinst.ini and odbc.ini configuration files
 
-Run `odbcinst -j` to get the location of the `odbcinst.ini` and `odbc.ini` files (probably in the directory `/usr/local/etc/`). Edit `odbcinst.ini` to include the following:
+Run `odbcinst -j` to get the location of the `odbcinst.ini` and `odbc.ini` files (probably in directory `/usr/local/etc/`). Edit `odbcinst.ini` to include the following:
 
 ```
 [FreeTDS]
@@ -73,12 +73,12 @@ It should now be possible to connect to your SQL Server database using pyodbc, f
 ```
 import pyodbc
 # the DSN value should be the name of the entry in odbc.ini, not freetds.conf
-conn = pyodbc.connect('DSN=MYMSSQL;UID=myuser;PWD=mypassword')
-crsr = conn.cursor()
+cnxn = pyodbc.connect('DSN=MYMSSQL;UID=myuser;PWD=mypassword')
+crsr = cnxn.cursor()
 rows = crsr.execute("select @@VERSION").fetchall()
 print(rows)
 crsr.close()
-conn.close()
+cnxn.close()
 ```
 
 
@@ -89,7 +89,7 @@ If you don't want to define a DSN in `odbc.ini`, you can reference the driver en
 E.g.:
 
 ```python
-cnx = pyodbc.connect(
+cnxn = pyodbc.connect(
     server="my-server.com",
     database="mydb",
     user='myuser',
@@ -104,12 +104,12 @@ Note: in this case you may need to specify all necessary TDS parameters in `pyod
 
 #### Connecting without modifying `odbcinst.ini` or `odbc.ini`
 
-If you want to avoid modifying both `odbc.ini` and `odbcinst.ini`, you can just specify the driver file location in the `driver` param in `pyodbc.connect`.
+If you want to avoid modifying both `odbc.ini` and `odbcinst.ini`, you can just specify the driver file location in the `driver` parameter in `pyodbc.connect`.
 
 E.g.:
 
 ```python
-cnx = pyodbc.connect(
+cnxn = pyodbc.connect(
     server="my-server.com",
     database="mydb",
     user='myuser',
