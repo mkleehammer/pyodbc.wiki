@@ -24,6 +24,8 @@ Binary wheels for Windows are also available [here](https://pypi.org/project/pyo
 
 Binary wheels for MacOSX are [published](https://pypi.org/project/pyodbc/#files) for most Python versions, so no further action is needed before installing pyodbc.
 
+Note: it might be that you also need to install unixodbc, e.g. using `brew install unixodbc`.
+
 ### Installing on Linux
 
 When installing pyodbc on Linux, `pip` will download and compile the pyodbc source code. Some related components and source files must be available for the compile to succeed. 
