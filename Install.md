@@ -10,7 +10,9 @@ from a Windows DOS prompt or Unix shell, but don't forget the pre-requisites des
 
 ### Installing on Windows
 
-Try `pip install pyodbc` first. It should "just work" in the vast majority of cases.
+Try `pip install pyodbc` first.  This should "just work" in the vast majority of cases.
+
+Windows "wheel" files can be downloaded directly from [PyPI](https://pypi.org/project/pyodbc/#files) if necessary, and installed with `pip install your-wheel-file.whl`.  Wheel files for older pyodbc versions can be found through the "Release history" button on the PyPI page, e.g. [here](https://pypi.org/project/pyodbc/3.1.1/#files).  Also, there are unofficial Windows wheel files available at: https://www.lfd.uci.edu/~gohlke/pythonlibs/#pyodbc
 
 If for some reason you need to build pyodbc from source then make sure you have the appropriate C++ compiler on your PC. Otherwise, on `import pyodbc`, you will probably get the error "ImportError: DLL load failed: The specified module could not be found.". Check your C++ compilers by pressing Start then typing "Apps & features". In the subsequent window, search for apps named "Microsoft Visual C++".
 
