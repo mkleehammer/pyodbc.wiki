@@ -188,11 +188,17 @@ SQL Server 2016 and later support [client-side encryption and decryption](https:
 
 ### Non-numeric float values
 
-SQL Server `float` columns cannot store non-numeric floating point values like "Infinity". Attempting to do so results in an error like this:
+SQL Server `float` columns cannot store non-numeric floating point values like "Infinity". Attempting to do so …
+
+```python
+crsr.execute("CREATE TABLE #tmp (id int primary key, f float)")
+crsr.execute("INSERT INTO #tmp (id, f) VALUES (?, ?)", (1, float("Infinity")))
+```
+… results in an error like this:
 
 > pyodbc.ProgrammingError: ('42000', '[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]The incoming tabular data stream (TDS) remote procedure call (RPC) protocol stream is incorrect. Parameter 5 (""): The supplied value is not a valid instance of data type float. Check the source data for invalid values. An example of an invalid value is data of numeric type with scale greater than precision. (8023) (SQLExecDirectW)')
 
-This is not a deficiency of pyodbc or ODBC; the same error occurs if we try to save "Infinity" to a `float` column using C# and `System.Data.SqlClient`.
+This is not a deficiency of pyodbc or ODBC; the same error occurs if we try to save `float.PositiveInfinity` to a `float` column using C# and `System.Data.SqlClient`.
 
 
 
