@@ -200,6 +200,63 @@ crsr.execute("INSERT INTO #tmp (id, f) VALUES (?, ?)", (1, float("Infinity")))
 
 This is not a deficiency of pyodbc or ODBC; the same error occurs if we try to save `float.PositiveInfinity` to a `float` column using C# and `System.Data.SqlClient`.
 
+### Passing row-oriented parameter data as a JSON string
+
+With SQL Server 2016+ we can use `.execute()` and pass row-oriented parameter data as a JSON string instead of using `.executemany()` and passing a list of tuples. Not only can this be considerably [faster](https://stackoverflow.com/questions/69137546/how-to-save-15-000-records-quickly-in-sql-server/69137719#comment122207808_69137719) but it can also work around issues where `.executemany()` is not suitable.
+
+For example, if we have an INSERT statement with an OUTPUT clause to return the inserted identity PK values, using the following code with the default `fast_executemany = False` only returns the last `id` value
+
+```python
+crsr = cnxn.cursor()
+
+crsr.execute("DROP TABLE IF EXISTS person")
+crsr.execute(
+    "CREATE TABLE person ( "
+    "id int identity primary key, "
+    "fname nvarchar(50), "
+    "lname nvarchar(50) "
+    ")"
+)
+
+sql = """\
+INSERT INTO person (fname, lname)
+OUTPUT inserted.id
+VALUES (?, ?)
+"""
+rows_to_insert = [("Homer", "Simpson"), ("Ned", "Flanders")]
+crsr.executemany(sql, rows_to_insert)
+inserted_ids = crsr.fetchall()
+print(inserted_ids)  # [(2, )]
+```
+
+If we try that same code with `fast_executemany = True` we just get an error
+
+> pyodbc.ProgrammingError: No results.  Previous SQL was not a query.
+
+However, if we convert the parameter data to JSON (list of dicts), turn that into a string using `json.dumps()` and call `.execute()` with an INSERT that uses OPENJSON then we can retrieve all of the inserted id values
+
+```python
+cols_to_insert = ["fname", "lname"]
+rows_as_json = [
+    {cols_to_insert[i]: row[i] for i in range(len(cols_to_insert))}
+    for row in rows_to_insert
+]
+print(rows_as_json)
+# [{'fname': 'Homer', 'lname': 'Simpson'}, {'fname': 'Ned', 'lname': 'Flanders'}]
+
+sql = """\
+INSERT INTO person (fname, lname)
+OUTPUT inserted.id
+SELECT fname, lname FROM
+    OPENJSON(?)
+        WITH (
+            fname nvarchar(50) '$.fname',
+            lname nvarchar(50) '$.lname'
+        )
+"""
+inserted_ids = crsr.execute(sql, json.dumps(rows_as_json)).fetchall()
+print(inserted_ids)  # [(1, ), (2, )]
+```
 
 
 ## Sybase
