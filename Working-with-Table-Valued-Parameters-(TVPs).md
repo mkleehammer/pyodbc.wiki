@@ -28,7 +28,7 @@ invoice_no  item_no  product_id
 ```
 
 ```sql
-CREATE PROCEDURE nigel.prepend_invoice_no 
+CREATE PROCEDURE nigel.add_invoice_no_to_line_items 
     @invoice_no int, 
     @line_items nigel.line_item_tbl READONLY
 AS
@@ -60,8 +60,8 @@ print(crsr.execute("SELECT SCHEMA_NAME()").fetchval())  # default schema
 invoice_no = 123
 line_items = [(1, 1001), (2, 1002)]
 
-sql = "EXEC nigel.prepend_invoice_no @invoice_no=?, @line_items=?"
-params = [invoice_no, line_items]
+sql = "EXEC nigel.add_invoice_no_to_line_items @invoice_no=?, @line_items=?"
+params = (invoice_no, line_items)
 print(crsr.execute(sql, params).fetchall())
 # [(123, 1, 1001), (123, 2, 1002)]
 ```
@@ -73,11 +73,11 @@ uid = "scott"
 pwd = "tiger^5HHH"
 ```
 
-he gets the error
+he gets the following error when trying to `.execute()` the stored procedure:
 
 > pyodbc.ProgrammingError: ('42000', "[42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Column, parameter, or variable #2: Cannot find data type line_item_tbl. (2715) (SQLExecDirectW); [42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Statement(s) could not be prepared. (8180); [42000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Parameter or variable '@P2' has an invalid data type. (2724)")
 
-This was reported in issue #595 and fixed in pyodbc 4.0.32. 
+This was reported in [issue #595](https://github.com/mkleehammer/pyodbc/issues/595) and fixed in pyodbc 4.0.32. 
 
 To avoid this problem we need to prepend the type's name and schema to the beginning of the list that holds the TVP data rows (tuples). That is, instead of
 
