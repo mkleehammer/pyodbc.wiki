@@ -238,7 +238,7 @@ However, if we convert the parameter data to JSON (list of dicts), turn that int
 ```python
 cols_to_insert = ["fname", "lname"]
 rows_as_json = [
-    {cols_to_insert[i]: row[i] for i in range(len(cols_to_insert))}
+    {col_name: row[i] for i, col_name in enumerate(cols_to_insert)}
     for row in rows_to_insert
 ]
 print(rows_as_json)
