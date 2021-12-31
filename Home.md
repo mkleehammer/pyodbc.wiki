@@ -28,6 +28,7 @@
 * [Unicode](Unicode)
 * [Managing database transactions](Database-Transaction-Management)
 * [Calling Stored Procedures](Calling-Stored-Procedures)
+* [Working with Table Valued Parameters (TVPs)](https://github.com/mkleehammer/pyodbc/wiki/Working-with-Table-Valued-Parameters-(TVPs))
 * [Features beyond the DB API](Features-beyond-the-DB-API)
 * [Driver support for fast_executemany](Driver-support-for-fast_executemany)
 * [Tips and Tricks by Database Platform](Tips-and-Tricks-by-Database-Platform)
