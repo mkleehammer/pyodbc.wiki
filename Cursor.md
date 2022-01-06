@@ -245,6 +245,18 @@ Each row has the following columns:
 1. char_octet_length
 1. ordinal_position
 1. is_nullable: One of SQL_NULLABLE, SQL_NO_NULLS, SQL_NULLS_UNKNOWN.
+
+Note that some ODBC drivers may include additional column metadata. For example, the PostgreSQL ODBC driver version 13.x also includes
+
+- display_size
+- field_type
+- auto_increment
+- physical number
+- table oid
+- base typeid
+- typmod
+- table info
+
 ```python
 # columns in table x
 for row in cursor.columns(table='x'):
