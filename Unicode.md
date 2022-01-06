@@ -56,7 +56,7 @@ MySQL Connector/ODBC tends to use a single encoding and does not differentiate b
     cnxn.setdecoding(pyodbc.SQL_WCHAR, encoding='utf-8')
     cnxn.setencoding(encoding='utf-8')
 
-You will also need add `charset=utf8mb4` to the connection string if you will be using supplementary Unicode characters (e.g., emoji):
+You will also need to add `charset=utf8mb4` to the connection string if you will be working with supplementary Unicode characters (e.g., emoji):
 
     # MySQL
     cstring = 'DSN=mydsn;charset=utf8mb4'  # or perhaps just utf8 for Unicode characters in the BMP
