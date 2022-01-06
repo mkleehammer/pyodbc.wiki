@@ -38,12 +38,12 @@ format.  This is compatible with pyodbc 3.x.
     cnxn.setencoding(str, encoding='raw')
 
 
-#### MySQL and PostgreSQL
+#### MySQL
 
-> Note: For proper support of "supplementary" Unicode characters (those outside of the BMP, e.g., emoji) with MySQL (the so-called "utf8mb4" character set) you must use the "ANSI" — *not* the "Unicode" — version of the MySQL Connector/ODBC driver. For PostgreSQL ODBC, use the "Unicode" — not the "ANSI" — version of the driver.
+> Note: For proper support of "supplementary" Unicode characters (those outside of the BMP, e.g., emoji) with MySQL (i.e., MySQL's "utf8mb4" character set) you must use the "ANSI" — *not* the "Unicode" — version of the MySQL Connector/ODBC driver.
 
-These databases tend to use a single encoding and do not differentiate between "SQL_CHAR" and
-"SQL_WCHAR".  Therefore when using their ODBC drivers you must configure them to encode Unicode data as UTF-8 and to decode both C buffer types using UTF-8.
+MySQL Connector/ODBC tends to use a single encoding and does not differentiate between "SQL_CHAR" and
+"SQL_WCHAR".  Therefore you need to configure it to encode Unicode data as UTF-8 and to decode both C buffer types using UTF-8.
 
     # Python 2.7
     cnxn.setdecoding(pyodbc.SQL_CHAR, encoding='utf-8')
@@ -56,11 +56,17 @@ These databases tend to use a single encoding and do not differentiate between "
     cnxn.setdecoding(pyodbc.SQL_WCHAR, encoding='utf-8')
     cnxn.setencoding(encoding='utf-8')
 
-If you are using MySQL you may also need add the character set to the connection string, especially if you will be using supplementary Unicode characters (e.g., emoji):
+You will also need add `charset=utf8mb4` to the connection string if you will be using supplementary Unicode characters (e.g., emoji):
 
     # MySQL
     cstring = 'DSN=mydsn;charset=utf8mb4'  # or perhaps just utf8 for Unicode characters in the BMP
     cnxn = pyodbc.connect(cstring)
+
+#### PostgreSQL
+
+> Note: For proper support of Unicode characters use the "Unicode" — not the "ANSI" — version of the driver.
+
+When working with the current version of the "Unicode" ODBC driver just use the default encoding/decoding settings. See [issue #1004](https://github.com/mkleehammer/pyodbc/issues/1004) for details.
 
 #### Teradata
 
