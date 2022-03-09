@@ -30,7 +30,7 @@
 * [Calling Stored Procedures](Calling-Stored-Procedures)
 * [Working with Table Valued Parameters (TVPs)](https://github.com/mkleehammer/pyodbc/wiki/Working-with-Table-Valued-Parameters-(TVPs))
 * [Features beyond the DB API](Features-beyond-the-DB-API)
-* [Driver support for fast_executemany](Driver-support-for-fast_executemany)
+* [fast_executemany support for various ODBC drivers](fast_executemany-support-for-various-ODBC-drivers)
 * [Tips and Tricks by Database Platform](Tips-and-Tricks-by-Database-Platform)
 * [Using an Output Converter function](Using-an-Output-Converter-function)
 * [Drivers and Driver Managers](Drivers-and-Driver-Managers)
