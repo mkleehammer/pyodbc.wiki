@@ -28,6 +28,13 @@ Binary wheels for MacOSX are [published](https://pypi.org/project/pyodbc/#files)
 
 Note: it might be that you also need to install unixodbc, e.g. using `brew install unixodbc`.
 
+Macs with M1 ARM chips may need additional compiler and linker options set in order to install pyodbc.
+
+~~~
+export LDFLAGS="-L/opt/homebrew/Cellar/unixodbc/[your version]/lib"
+export CPPFLAGS="-I/opt/homebrew/Cellar/unixodbc/[your version]/include"
+~~~
+
 ### Installing on Linux
 
 When installing pyodbc on Linux, `pip` will download and compile the pyodbc source code. Some related components and source files must be available for the compile to succeed. 
