@@ -111,3 +111,7 @@ apk add python3 python3-dev g++ unixodbc-dev
 python3 -m ensurepip
 pip3 install --user pyodbc
 ~~~
+
+#### Azure Databricks
+
+https://docs.microsoft.com/en-us/azure/databricks/kb/libraries/install-pyodbc-on-cluster
