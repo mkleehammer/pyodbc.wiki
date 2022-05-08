@@ -49,7 +49,7 @@ After saving your temporary config file you can create a "System DSN" by using t
 
 ```bash
 # register the SQL Server database DSN information in /etc/odbc.ini
-sudo odbcinst -i -s -f /path/to/your/temporary/dsn/file -l
+sudo odbcinst -i -s <data source name> -f /path/to/your/temporary/dsn/file -l
 
 # check the DSN installation with:
 cat /etc/odbc.ini   # should contain a section called [MSSQLServerDatabase]
@@ -59,7 +59,7 @@ If you do not have `sudo` permissions then you can create a "User DSN" like so:
 
 ```bash
 # register the SQL Server database DSN information in ~/.odbc.ini
-odbcinst -i -s -f /path/to/your/temporary/dsn/file -h
+odbcinst -i -s <data source name> -f /path/to/your/temporary/dsn/file -h
 
 # check the DSN installation with:
 cat ~/.odbc.ini   # should contain a section called [MSSQLServerDatabase]
