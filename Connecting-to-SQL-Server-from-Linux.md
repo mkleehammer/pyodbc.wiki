@@ -105,7 +105,7 @@ An example for getting a token for Azure SQL follows:
 
     azure_credential = identity.DefaultAzureCredential()
     
-    token_bytes = credential.get_token('https://database.windows.net/').token.encode('utf-16-le')
+    token_bytes = azure_credential.get_token('https://database.windows.net/').token.encode('utf-16-le')
     token_struct = struct.pack(f'<I{len(token_bytes)}s', len(token_bytes), token_bytes)
 
 This (or any other access token) can be used to generate a pyodbc connection with:
