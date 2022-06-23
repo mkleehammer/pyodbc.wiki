@@ -1,5 +1,7 @@
 Users reporting issues with pyodbc will often be asked to provide an ODBC trace log for diagnostic purposes. Fortunately, generating the log file is easy.
 
+*Note: Please add log files to an issue as file attachments rather than pasting the contents of the log file into the message body.*
+
 ### Windows
 
 Launch the 64-bit or 32-bit ODBC Administrator depending on whether you are using 64-bit or 32-bit Python:
