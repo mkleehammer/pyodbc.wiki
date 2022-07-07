@@ -15,5 +15,5 @@ On both Windows and Linux the driver name is "SQLite3 ODBC Driver".
 For the connection string, use something like
 
 ```python
-cnxn = pyodbc.connect("Driver=SQLite3 ODBC Driver;Database=sqlite.db")
+cnxn = pyodbc.connect("Driver=SQLite3;Database=sqlite.db")
 ```
