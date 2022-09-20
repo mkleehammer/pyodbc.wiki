@@ -96,7 +96,7 @@ Note also that
 
 # Connecting to servers with access tokens
 
-Some SQL server instances have the ability to require access tokens, for example Azure SQL can require Azure AD access tokens. In order to do this, the access token must be converted into an [AccessToken struct](https://docs.microsoft.com/en-us/sql/connect/odbc/using-azure-active-directory?view=sql-server-ver15#authenticating-with-an-access-token). Note that when using access tokens, the connection string cannot contain the keywords `UID`, `PWD`, `Authentictaion`, or `Trusted_Connection`.
+Some SQL server instances have the ability to require access tokens, for example Azure SQL can require Azure AD access tokens. In order to do this, the access token must be converted into an [AccessToken struct](https://docs.microsoft.com/en-us/sql/connect/odbc/using-azure-active-directory?view=sql-server-ver15#authenticating-with-an-access-token). Note that when using access tokens, the connection string cannot contain the keywords `UID`, `PWD`, `Authentication`, or `Trusted_Connection`.
 
 An example for getting a token for Azure SQL follows:
 
