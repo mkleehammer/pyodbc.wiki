@@ -25,7 +25,7 @@ Note, this attribute affects only SQL queries. To set the timeout when making a 
 
 ### cursor()
 
-Returns a new Cursor object using the connection.
+Returns a new [[Cursor]] object using the connection.
 
 `mycursor = cnxn.cursor()`
 
