@@ -37,6 +37,8 @@ pip install pyodbc
 
 where `[your version]` would be, for example, `2.3.11`. Check the value with `odbcinst -j` (after installing unixODBC).
 
+Alternatively, if you're still getting errors, try installing directly from the source distribution instead by using `pip install --no-binary :all: pyodbc`.
+
 ### Installing on Linux
 
 When installing pyodbc on Linux, `pip` will download and compile the pyodbc source code. Some related components and source files must be available for the compile to succeed. 
