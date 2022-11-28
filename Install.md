@@ -24,7 +24,7 @@ If for some reason you need to build pyodbc from source then make sure you have 
 
 Binary wheels for MacOSX are [published](https://pypi.org/project/pyodbc/#files) for most Python versions, so no further action is needed before installing pyodbc.
 
-Note: it might be that you also need to install [unixODBC](http://www.unixodbc.org/), e.g. using `brew install unixodbc`.
+Note: You may need to install [unixODBC](http://www.unixodbc.org/) as well, e.g. using `brew install unixodbc`.
 
 Macs with M1 ARM chips may need additional compiler and linker options set in order to install pyodbc:
 
@@ -41,7 +41,27 @@ Alternatively, if you're still getting errors, try installing directly from the 
 
 ### Installing on Linux
 
-When installing pyodbc on Linux, `pip` will download and compile the pyodbc source code. Some related components and source files must be available for the compile to succeed. 
+Starting with pyodbc 4.0.35, Linux wheels are available from PyPI. However, they do not include their own copies of the unixODBC library files (because that caused [problems](https://github.com/mkleehammer/pyodbc/issues/1082)), so if pip installs pyodbc from those wheel files then unixODBC must be installed separately.
+
+That is, if you `pip install pyodbc` and receive this error when you try to `import pyodbc`
+
+```
+$ python
+Python 3.10.6 (main, Nov  2 2022, 18:53:38) [GCC 11.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import pyodbc
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ImportError: libodbc.so.2: cannot open shared object file: No such file or directory
+```
+
+then install unixODBC. For example, on Ubuntu that would be
+
+```
+$ sudo apt install unixodbc
+```
+
+The following are the older instructions for previous versions of pyodbc where it was installed from the source distribution (sdist). They may be helpful if you are using a distribution that is not compatible with the 4.0.35+ wheels (e.g., Oracle Linux 8.5).
 
 #### Alpine Linux
 
@@ -110,11 +130,11 @@ sudo zypper install gcc-c++ python3-devel python3-pip unixODBC-devel
 pip3 install --user pyodbc
 ~~~
 
-#### Ubuntu
+#### Oracle Linux 8.5
 
-On Ubuntu systems, all you need to do is run
+The following packages were required after a clean install of Oracle Linux 8.5
 
 ~~~
-sudo apt install python3-pip python3-dev unixodbc-dev
+sudo dnf install gcc-c++ python3-devel unixODBC-devel
 pip3 install --user pyodbc
 ~~~
