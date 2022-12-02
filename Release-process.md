@@ -11,7 +11,9 @@ Here are some guidelines on how to do a release of pyodbc to PyPi:
 
 1) The package version for the new release should already be defined in `setup.py` (see the VERSION constant), for example "5.2.0".  However, if that value is not correct, change it and commit, then wait for the CI pipelines to complete (manually triggering them if necessary).
 
-1) Choose the git commit that will be used for the release.  This will almost always be the head of the `master` branch, but it can theoretically be any commit.
+1) Choose the git commit that will be used for the release.  This will almost always be the head of the `master` branch, but it can theoretically be any commit.  Take a note of the commit number ("SHA").
+
+    https://github.com/mkleehammer/pyodbc/commits/master
 
 1) In your local pyodbc repository, create an annotated git tag for the chosen commit, as follows:
 
@@ -25,9 +27,9 @@ Here are some guidelines on how to do a release of pyodbc to PyPi:
 
     The `/dist` directory will be used to store all the build files before uploading to PyPi.  In principle, any directory could serve this purpose but by convention `/dist` is used.
 
-1) From the Github Actions page, find the chosen commit in the "Ubuntu build" workflow and download the two zipped artifacts "sdist" and "wheels" into your `/dist` directory.  These artifacts cover all the files for Python 3.
+1) From the Github Actions page, find the chosen commit in the "Build the release artifacts" workflow and download the two zipped artifacts "sdist" and "wheels" into your `/dist` directory.  These artifacts cover all the files for Python 3.
 
-    https://github.com/mkleehammer/pyodbc/actions/workflows/ubuntu_build.yml
+    https://github.com/mkleehammer/pyodbc/actions/workflows/artifacts_build.yml
 
 1) From the AppVeyor History page, find the chosen commit and download the artifacts for Python 2.7 (both 32-bit and 64-bit) into your `/dist` directory from the build page.
 
