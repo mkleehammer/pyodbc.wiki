@@ -1,12 +1,45 @@
-The following instructions assume you already have a SQL Server database running somewhere that your Mac has access to.  Microsoft's instructions for installing the latest drivers are [here](https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/install-microsoft-odbc-driver-sql-server-macos).
+To connect to SQL Server on Mac OSX, you will need both an ODBC driver manager and an ODBC driver, as well as access to a SQL Server instance.
 
-#### Install FreeTDS and unixODBC
+It is preferable to "pip install" pyodbc only after installing unixODBC, although this is not required.  The pyodbc `setup.py` script uses unixODBC if it is available.
 
-The connection to SQL Server will be made using the unixODBC driver manager and the FreeTDS driver. Installing them is most easily done using `homebrew`, the Mac package manager:
+For ARM64 (M1) Macs, it's important to ensure that pyodbc, the driver manager, and the driver are all compiled against ARM64.  Keep in mind that Microsoft drivers support ARM64 from [version 17.8](https://learn.microsoft.com/en-us/sql/connect/odbc/linux-mac/install-microsoft-odbc-driver-sql-server-macos) onwards only.
+
+### Install the driver manager unixODBC
+
+Most easily done using `homebrew`, the Mac package manager:
+```
+brew update
+brew install unixodbc
+```
+Check the installation by running `odbcinst -j`.  On Intel x64 Macs, the odbcinst.ini and odbc.ini files will typically be in directory `/usr/local/etc/`.  On ARM64 (M1) Macs, the .ini files will typically be in directory `/opt/homebrew/etc/`.
+
+
+### Option 1 - Using the Microsoft drivers
+
+Install the latest Microsoft drivers using the instructions [here](https://learn.microsoft.com/en-us/sql/connect/odbc/linux-mac/install-microsoft-odbc-driver-sql-server-macos), e.g.:
+```
+brew tap microsoft/mssql-release https://github.com/Microsoft/homebrew-mssql-release
+brew update
+HOMEBREW_ACCEPT_EULA=Y brew install msodbcsql18 mssql-tools18
+```
+Ideally, only at this point would you "pip install" pyodbc (i.e. after installing unixODBC).  Then, you should be able to connect to your SQL Server instance as usual, e.g.:
+```
+import pyodbc
+cnxn = pyodbc.connect('DRIVER={ODBC Driver 18 for SQL Server};SERVER=myinstancename;UID=myuser;PWD=mypassword')
+crsr = cnxn.cursor()
+rows = crsr.execute("select @@VERSION").fetchall()
+print(rows)
+crsr.close()
+cnxn.close()
+```
+
+### Option 2 - Using the FreeTDS driver
+
+#### Install FreeTDS
 
 ```
 brew update
-brew install unixodbc freetds
+brew install freetds
 ```
 
 #### Edit the freetds.conf configuration file
