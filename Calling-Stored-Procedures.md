@@ -25,7 +25,12 @@ CREATE PROCEDURE [dbo].[test_for_pyodbc]
     @param_out nvarchar(max) OUTPUT
 AS
 BEGIN
-    SET NOCOUNT ON;
+    -- trigger a rowcount
+    SELECT 1 AS foo INTO #junk;
+    -- since this procedure does not start with
+    -- SET NOCOUNT ON;
+    -- we will need to use that statement at the beginning of our
+    -- anonymous code block in Python
 
     -- set output parameter
     SELECT @param_out = N'Output parameter value: You said "' + @param_in + N'".';
@@ -45,6 +50,7 @@ our Python code can do this
 
 ```python
 sql = """\
+SET NOCOUNT ON;
 DECLARE @out nvarchar(max);
 EXEC [dbo].[test_for_pyodbc] @param_in = ?, @param_out = @out OUTPUT;
 SELECT @out AS the_output;
@@ -74,6 +80,7 @@ Similarly, for a SQL Server stored procedure with a RETURN value we can use some
 
 ```python
 sql = """\
+SET NOCOUNT ON;
 DECLARE @rv int;
 EXEC @rv = [dbo].[another_test_sp];
 SELECT @rv AS return_value;
