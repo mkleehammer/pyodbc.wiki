@@ -25,7 +25,7 @@ CREATE PROCEDURE [dbo].[test_for_pyodbc]
     @param_out nvarchar(max) OUTPUT
 AS
 BEGIN
-    -- trigger a rowcount
+    -- the following statement emits a rowcount as the first "result"
     SELECT 1 AS foo INTO #junk;
     -- since this procedure does not start with
     -- SET NOCOUNT ON;
