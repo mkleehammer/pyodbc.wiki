@@ -58,7 +58,7 @@ rows = cursor.execute("select * from tmp").fetchall()
 count = cursor.execute("update users set last_logon=? where user_id=?", now, user_id).rowcount
 count = cursor.execute("delete from users where user_id=1").rowcount
 ```
-As suggested in the DB API, the last prepared statement is kept and reused if you execute the same SQL again, making executing the same SQL with different parameters will be more efficient.
+As suggested in the DB API, the last prepared statement is kept and reused if you execute the same SQL again, making executing the same SQL with different parameters more efficient.
 
 ### executemany(sql, *params), with fast_executemany=False (the default)
 
