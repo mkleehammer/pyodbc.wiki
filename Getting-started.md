@@ -196,7 +196,7 @@ If you are selecting a single value you can use the `fetchval` convenience metho
 maxid = cursor.execute("select max(id) from users").fetchval()
 ```
 
-Most databases support COALESCE or ISNULL which can be used to convert NULL to a hardcoded value, but note that this will *not* cause a row to be returned if the SQL returns no rows.  That is, COALESCE is great with aggregate functions like max or count, but fetchone is better when attempting to retrieve the value from a particular row:
+Most databases support COALESCE or ISNULL which can be used to convert NULL to a hardcoded value, but note that this will *not* cause a row to be returned if the SQL returns no rows.  That is, COALESCE is great with aggregate functions like max or count, but `fetchone` is better when attempting to retrieve the value from a particular row:
 
 ``` python
 cursor.execute("select coalesce(max(id), 0) from users").fetchone()[0]
