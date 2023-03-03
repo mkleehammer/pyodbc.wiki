@@ -258,6 +258,38 @@ inserted_ids = crsr.execute(sql, json.dumps(rows_as_json)).fetchall()
 print(inserted_ids)  # [(1, ), (2, )]
 ```
 
+### Speeding up filtering of indexed varchar columns
+
+By default, pyodbc sends string parameter values as Unicode. Therefore
+
+```python
+    results = crsr.execute(
+        "SELECT id FROM million_rows WHERE varchar_col = ?", "row012345"
+    ).fetchall()
+```
+
+sends the equivalent of
+
+```sql
+SELECT id FROM million_rows WHERE varchar_col = N'row012345'
+```
+
+Unfortunately, this causes SQL Server to perform an "index scan" because it cannot compare Unicode (nvarchar) and SBCS (varchar) characters directly.
+
+SQL Server will be able to perform and "index seek" (much faster) if we use `setinputsizes()` to tell pyodbc to send the string parameter values as varchar
+
+```python
+    crsr.setinputsizes([(pyodbc.SQL_VARCHAR, 255)])
+    results = crsr.execute(
+        "SELECT id FROM million_rows WHERE varchar_col = ?", "row012345"
+    ).fetchall()
+```
+
+which sends the equivalent of
+
+```sql
+SELECT id FROM million_rows WHERE varchar_col = 'row012345'
+```
 
 ## Sybase
 
