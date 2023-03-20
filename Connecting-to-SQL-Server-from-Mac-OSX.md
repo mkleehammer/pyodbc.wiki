@@ -1,4 +1,4 @@
-To connect to SQL Server on Mac OSX, you will need both an ODBC driver manager and an ODBC driver, as well as access to a SQL Server instance.
+To connect to SQL Server on Mac OSX, you will need both an ODBC driver manager and an ODBC driver, as well as access to an SQL Server instance.
 
 It is preferable to "pip install" pyodbc only after installing unixODBC, although this is not required.  The pyodbc `setup.py` script uses unixODBC if it is available.
 
