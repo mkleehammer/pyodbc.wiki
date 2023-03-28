@@ -58,12 +58,12 @@ SELECT @out AS the_output;
 params = ("Burma!", )
 crsr.execute(sql, params)
 rows = crsr.fetchall()
-while rows:
+while True:
     print(rows)
     if crsr.nextset():
         rows = crsr.fetchall()
     else:
-        rows = None
+        break
 ```
 
 to produce this:
