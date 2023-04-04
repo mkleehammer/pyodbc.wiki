@@ -14,11 +14,7 @@ However, if you want to install pyodbc directly from a [binary wheel](https://re
 
 Try `pip install pyodbc` first. This should "just work" in the vast majority of cases. `pip` will download the correct pyodbc wheel for your PC/Python set up and install it.
 
-If for some reason you need to build pyodbc from source then make sure you have the appropriate C++ compiler on your PC.  Somewhat unusually, pyodbc is almost entirely a C++ application, not Python, although it acts like any other Python module. Check the C++ compilers installed on your PC by pressing the Start button and typing "Apps & features". In the subsequent window, search for apps named "Microsoft Visual C++".
-
-| pyodbc Version | Python Version | Visual C++ Compiler | Installation |
-|:--------------:|:--------------:| ------------------- | ------------ |
-| 4.0.28+ | 3.6+ | Microsoft Visual C++ 2015-2019 Redistributable | On [this](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads) webpage, search for "Visual Studio 2015, 2017 and 2019". Download and install the appropriate .exe file, e.g. `vc_redist.x64.exe`. |
+If for some reason you need to build pyodbc from source — e.g., if `pip install pyodbc` downloads a source distribution like "pyodbc-4.0.35.tar.gz" instead of a pre-built wheel (.whl) file — then make sure you have the appropriate C++ compiler on your PC. Look [here](https://github.com/mkleehammer/pyodbc/wiki/Building-pyodbc-from-source#windows) for details on that.
 
 ### Installing on MacOSX
 
