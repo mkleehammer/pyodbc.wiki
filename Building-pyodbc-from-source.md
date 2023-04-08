@@ -8,13 +8,23 @@ If you are going to work on pyodbc (changes are welcome!), best fork the reposit
 If you want an unreleased version from github but don't have git installed, choose the branch and commit you want and use the download button. It will offer you a tar or zip file.
 
 #### Compiling
-pyodbc is built using [distutils](http://docs.python.org/library/distutils.html), which comes with Python. If you have the appropriate C++ compiler installed (see below), run the following in the pyodbc source directory:
+If you have the appropriate C++ compiler installed (see below), run the following in the pyodbc top-level directory (i.e. where `setup.py` lives):
 
-`python setup.py build`
+```
+# generally best to use the latest pip and setuptools
+python -m pip install --upgrade pip setuptools
+python -m pip install --force-reinstall .
+```
 
-To install after a successful build:
+These days, the legacy install command `python setup.py install` should not typically be used.
 
-`python setup.py install`
+If you wish to build the install files first before installing them in the `site-packages` directory, use the `build` module.  There are many options when building so see [here](https://pypa-build.readthedocs.io/en/latest/) for the documentation:
+
+```
+python -m pip install --upgrade build wheel
+python -m pip build .
+python -m pip install --force-reinstall <path-to-the-wheel-in-the-dist-folder>
+```
 
 #### Version
 pyodbc uses git tags in the format _major.minor.patch_ for versioning. If the commit being built has a tag, such as "3.0.7", then that is used for the version. If the commit is not tagged, then it is assumed that the commit is a beta for an upcoming release. The patch number is incremented, such as "3.0.7", and the number of commits since the previous release is appended: 3.0.7-beta3.
@@ -36,19 +46,11 @@ To compile pyodbc, you must use the appropriate Microsoft Visual C++ compiler fo
 - For Python 3.3 and 3.4, use the Visual C++ 2010 compiler (version 10). There is a free version of this, Visual C++ 2010 Express, although that version does not inherently allow 64-bit builds to be compiled. To compile 64-bit builds with Visual C++ 2010 Express, follow these instructions: http://blog.ionelmc.ro/2014/12/21/compiling-python-extensions-on-windows/
 - For Python 3.5+, use the Visual C++ 2019 compiler (version 16).
 
-These instructions assume Windows 10. If you don't already have _Visual Studio 2019_ installed, install _Build Tools for Visual Studio 2019_ by logging into https://my.visualstudio.com/ (create a Microsoft account if necessary), searching for "Build Tools for Visual Studio 2019", downloading and running the executable. This will initially install _Visual Studio Installer_ if you don't already have it. Eventually you should see a window with a "Workloads" tab highlighted. (If you see "Visual Studio Build Tools 2019" as a box within an "Installed" tab, click the "Modify" button.) In the "Desktop development with C++" section, click the checkbox in the top right of that box. On the right, make sure "MSVC v142 - VS 2019 C++ x64/x86 build tools" is checked and at least one "Windows 10 SDK" is also checked, then click Install.
+On Windows 10/11, you shouldn't typically need to install a compiler, you should already have _Visual Studio 2019_ installed on your PC. If not though, install _Build Tools for Visual Studio 2019_ by logging into https://my.visualstudio.com/ (create a Microsoft account if necessary), searching for "Build Tools for Visual Studio 2019", downloading and running the executable. This will initially install _Visual Studio Installer_ if you don't already have it. Eventually you should see a window with a "Workloads" tab highlighted. (If you see "Visual Studio Build Tools 2019" as a box within an "Installed" tab, click the "Modify" button.) In the "Desktop development with C++" section, click the checkbox in the top right of that box. On the right, make sure "MSVC v142 - VS 2019 C++ x64/x86 build tools" is checked and at least one "Windows 10 SDK" is also checked, then click Install.  To build pyodbc, you may also need to compile from a specific Windows VS 2019 prompt. In this case, go to the Start menu, open the "Visual Studio 2019" folder, then open up an "x64 Native Tools Command Prompt for VS 2019" command prompt (or "x86" for a 32-bit compilation, but NOT an ordinary command prompt). If you need to open the command prompt with admin privileges (see below), do this by right-clicking on the icon, choosing "More" then "Run as administrator".
 
-To build pyodbc, go to the Start menu, open the "Visual Studio 2019" folder, then open up an "x64 Native Tools Command Prompt for VS 2019" command prompt (or "x86" for a 32-bit compilation, but NOT an ordinary command prompt). If you need to open the command prompt with admin privileges (see below), do this by right-clicking on the icon, choosing "More" then "Run as administrator".
+Install pyodbc from a command prompt using the commands in the "Compiling" section above. Check the new version of pyodbc by running:
 
-Within that command prompt:
-
-1) Run `pip install --upgrade setuptools` to get the latest version of the `setuptools` module.  `setuptools` searches your PC for the correct C++ compiler so it's important to have the latest version.
-1) `cd` to the top-level pyodbc directory, the one that includes `setup.py`.
-1) Make sure the `build` subdirectory is empty (if it exists at all).
-1) Run `python setup.py build`, which creates and populates the `build` subdirectory.
-1) Run `python setup.py install`, which installs your new pyodbc build into your Python environment based on the contents of the `build` directory.  This step may require admin privileges.
-
-Check your new version of pyodbc by running `python -c "import pyodbc; print(pyodbc.version)"`.
+`python -c "import pyodbc; print(pyodbc.version)"`.
 
 #### macOS
 
