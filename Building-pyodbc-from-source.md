@@ -13,10 +13,11 @@ If you have the appropriate C++ compiler installed (see below), run the followin
 ```
 # generally best to use the latest pip and setuptools
 python -m pip install --upgrade pip setuptools
+# install pyodbc using the contents of the current directory (".")
 python -m pip install --force-reinstall .
 ```
 
-These days, the legacy install command `python setup.py install` should not typically be used.
+These days, the legacy install command `python setup.py install` should not typically be used. There is a good article on why not [here](https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html).
 
 If you wish to build the install files first before installing them in the `site-packages` directory, use the `build` module.  There are many options when building so see [here](https://pypa-build.readthedocs.io/en/latest/) for the documentation:
 
