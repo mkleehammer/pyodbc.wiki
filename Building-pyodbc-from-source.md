@@ -23,7 +23,7 @@ If you wish to build the install files first before installing them in the `site
 
 ```
 python -m pip install --upgrade build wheel
-python -m pip build .
+python -m build .
 python -m pip install --force-reinstall <path-to-the-wheel-in-the-dist-folder>
 ```
 
