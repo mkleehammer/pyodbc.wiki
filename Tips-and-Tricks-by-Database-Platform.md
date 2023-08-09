@@ -4,6 +4,11 @@ The following is a collection of tips for working with specific database platfor
 
 ## Microsoft Access
 
+- [Databases containing ODBC Linked Tables](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#databases-containing-odbc-linked-tables)
+- [Creating a new database file](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#creating-a-new-database-file)
+- [Limitations of the Access ODBC driver](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#limitations-of-the-access-odbc-driver)
+- [UnicodeDecodeError when calling Cursor.columns](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#unicodedecodeerror-when-calling-cursorcolumns)
+
 ### Databases containing ODBC Linked Tables
 
 pyodbc can work with Access databases that contain ODBC Linked Tables if we disable connection pooling before connecting to the Access database:
@@ -40,6 +45,18 @@ DOB         Date/Time   Date of Birth
 For a discussion of the issue and possible workarounds, see [issue #328](https://github.com/mkleehammer/pyodbc/issues/328).
 
 ## Microsoft SQL Server
+
+- [Authenticate using an Access Token from Azure Active Directory](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#authenticate-using-an-access-token-from-azure-active-directory)
+- [Stored Procedures with output parameters and/or return values](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#stored-procedures-with-output-parameters-andor-return-values)
+- [Connecting to a named instance of SQL Server from a Linux client](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#connecting-to-a-named-instance-of-sql-server-from-a-linux-client)
+- [DATETIMEOFFSET columns (e.g., "ODBC SQL type -155 is not yet supported")](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#datetimeoffset-columns-eg-odbc-sql-type--155-is-not-yet-supported)
+- [TIME columns](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#time-columns)
+- [SQL Server Numeric Precision vs. Python Decimal Precision](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#sql-server-numeric-precision-vs-python-decimal-precision)
+- [Using fast_executemany with a #temporary table](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#using-fast_executemany-with-a-temporary-table)
+- [Always Encrypted](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#always-encrypted)
+- [Non-numeric float values](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#non-numeric-float-values)
+- [Passing row-oriented parameter data as a JSON string](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#passing-row-oriented-parameter-data-as-a-json-string)
+- [Speeding up filtering of indexed varchar columns](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#speeding-up-filtering-of-indexed-varchar-columns)
 
 ### Authenticate using an Access Token from Azure Active Directory 
 
