@@ -18,7 +18,7 @@ If you are running 32-bit Python, launch
 C:\Windows\SysWOW64\odbcad32.exe
 ```
 
-On the "Tracing" tab, click the "Start Tracing Now" button. Details of subsequent ODBC activity will be appended to the file specified in "Log File Path".
+On the "Tracing" tab, click the "Start Tracing Now" button. Details of subsequent ODBC activity will be appended to the file specified in "Log File Path", which defaults to `%TEMP%\SQL.LOG`.
 
 ![Windows ODBC Administrator](https://i.stack.imgur.com/29vY0.png)
 
