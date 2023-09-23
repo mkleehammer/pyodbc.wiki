@@ -4,19 +4,19 @@
 
 The following table describes how Python objects passed to [Cursor.execute()](Cursor#executesql-parameters) as parameters are formatted and passed to the driver/database.
 
-| Python Datatype | Description | ODBC Datatype |
+| Description | Python Datatype | ODBC Datatype |
 | --- | --- | --- |
-| None | null | varies (1) |
-| bool | boolean | BIT |
-| int | integer | SQL_BIGINT |
-| float | floating point | SQL_DOUBLE |
-| decimal.Decimal | decimal | SQL_NUMERIC |
-| str | UTF-16LE (2) | SQL_VARCHAR or SQL_LONGVARCHAR (2)(3) |
-| bytes, bytearray | binary | SQL_VARBINARY or SQL_LONGVARBINARY (3) |
-| datetime.date | date | SQL_TYPE_DATE |
-| datetime.time | time | SQL_TYPE_TIME |
-| datetime.datetime | timestamp | SQL_TYPE_TIMESTAMP |
-| uuid.UUID | UUID / GUID | SQL_GUID |
+| null | None | varies (1) |
+| boolean | bool | BIT |
+| integer | int | SQL_BIGINT |
+| floating point | float | SQL_DOUBLE |
+| decimal | decimal.Decimal | SQL_NUMERIC |
+| string | str | SQL_VARCHAR or SQL_LONGVARCHAR (2)(3) |
+| binary | bytes, bytearray | SQL_VARBINARY or SQL_LONGVARBINARY (3) |
+| date | datetime.date | SQL_TYPE_DATE |
+| time | datetime.time | SQL_TYPE_TIME |
+| timestamp | datetime.datetime | SQL_TYPE_TIMESTAMP |
+| UUID / GUID | uuid.UUID | SQL_GUID |
 
 1. If the driver supports it, [SQLDescribeParam](https://msdn.microsoft.com/en-us/library/ms710188.aspx)
    is used to determine the appropriate type. If it is not supported, SQL_VARCHAR is used.
@@ -55,22 +55,22 @@ The following table describes how database results are converted to Python objec
 
 #### Python parameters sent to the database
 
-| Python Datatype | Description | ODBC Datatype |
+| Description | Python Datatype | ODBC Datatype |
 |------------------|-------------|----------------|
-| None | null | varies (1) |
-| bool | boolean | BIT |
-| int | 4-byte integer | SQL_INTEGER |
-| long | long integer | SQL_BIGINT |
-| float | floating point | SQL_DOUBLE |
-| decimal.Decimal | decimal | SQL_NUMERIC |
-| str | UTF-8 (2) | SQL_CHAR (2) |
-| unicode | UTF-16LE (2) | SQL_WCHAR (2) |
-| bytearray | binary | SQL_VARBINARY or SQL_LONGVARBINARY (3) |
-| buffer | binary | SQL_VARBINARY or SQL_LONGVARBINARY (3) |
-| datetime.date | date | SQL_TYPE_DATE |
-| datetime.time | time | SQL_TYPE_TIME |
-| datetime.datetime | timestamp | SQL_TIMESTAMP |
-| uuid.UUID | UUID / GUID | SQL_GUID |
+| null | None | varies (1) |
+| boolean | bool | BIT |
+| 4-byte integer | int | SQL_INTEGER |
+| long integer | long | SQL_BIGINT |
+| floating point | float | SQL_DOUBLE |
+| decimal | decimal.Decimal | SQL_NUMERIC |
+| UTF-8 (2) | str | SQL_CHAR (2) |
+| UTF-16LE (2) | unicode | SQL_WCHAR (2) |
+| binary | bytearray | SQL_VARBINARY or SQL_LONGVARBINARY (3) |
+| binary | buffer | SQL_VARBINARY or SQL_LONGVARBINARY (3) |
+| date | datetime.date | SQL_TYPE_DATE |
+| time | datetime.time | SQL_TYPE_TIME |
+| timestamp | datetime.datetime | SQL_TIMESTAMP |
+| UUID / GUID | uuid.UUID | SQL_GUID |
 
 1. If the driver supports it, [SQLDescribeParam](https://msdn.microsoft.com/en-us/library/ms710188.aspx)
    is used to determine the appropriate type. If it is not supported, SQL_VARCHAR is used.
