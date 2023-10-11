@@ -39,6 +39,10 @@ connections and cursors may be used by different threads, just not at the same t
 
 The string constant `qmark` to indicate parameters are identified using question marks.
 
+### odbcversion
+
+The ODBC version number as a string, such as `3.X` for ODBC 3.X compatibility. This is a global (HENV) setting, so it can only be modified before the first connection is made. Use `3.8` if you are using unixODBC connection pooling and your drivers are all 3.8 compatible. The default is `3.X`.
+
 ## pyodbc Functions
 
 ### connect()
