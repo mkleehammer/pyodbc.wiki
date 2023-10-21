@@ -232,9 +232,15 @@ is essentially equivalent to:
 cnxn = pyodbc.connect('mydsn')
 do_stuff
 if not cnxn.autocommit:
-    cnxn.commit()  
+    cnxn.commit()
+# note, the connection is not closed
 ```
 As you can see, `commit()` is called when the context is exited, even if `autocommit` is False.
-Hence, the "context" here is not so much the connection itself. Rather, it's better to think of it as a database transaction that will be committed without explicitly calling `commit()`.
+Hence, the "context" here is not so much the connection. Rather, it's better to think of it as a database transaction that will be committed without explicitly calling `commit()`. Also, keep in mind the connection is not closed when the context is exited.
 
-Note, the connection object is not closed when the context is exited.
+If you want a context manager that does nothing more than close the connection on exit, one option is to use the [contextlib.closing](https://docs.python.org/3/library/contextlib.html#contextlib.closing) utility:
+```python
+from contextlib import closing
+with closing(pyodbc.connect('mydsn')) as cnxn:
+    do_stuff
+```
