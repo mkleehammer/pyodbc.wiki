@@ -385,14 +385,20 @@ Cursor objects do support the Python context manager syntax (the `with` statemen
 ```python
 with cnxn.cursor() as crsr:
     do_stuff
-```    
+```
 is essentially equivalent to:
 ```python
 crsr = cnxn.cursor()
 do_stuff
 if not cnxn.autocommit:
     cnxn.commit()  
+# note, the cursor is not closed
 ```
-As you can see, `commit()` is called on the cursor's connection even if `autocommit` is False. Hence, the "context" is not so much the cursor itself. Rather, it's better to think of it as a database transaction that will be committed without explicitly calling `commit()`.
+As you can see, `commit()` is called on the cursor's connection even if `autocommit` is False. Hence, the "context" is not so much the cursor. Rather, it's better to think of it as a database transaction that will be committed without explicitly calling `commit()`. Also, keep in mind the cursor is not explicitly closed when the context is exited.
 
-Note, the cursor object is not explicitly closed when the context is exited.
+If you want a context manager that does nothing more than close the cursor on exit, one option is to use the [contextlib.closing](https://docs.python.org/3/library/contextlib.html#contextlib.closing) utility:
+```python
+from contextlib import closing
+with closing(cnxn.cursor()) as crsr:
+    do_stuff
+```
