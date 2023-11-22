@@ -10,7 +10,7 @@ Not all ODBC drivers support *parameter arrays*, the internal ODBC mechanism tha
 | MySQL | MySQL ODBC 8.0 Unicode Driver | 8.0.28 | Windows | does not work | [throws 'Converting decimal loses precision' ProgrammingError for Decimal parameters](https://github.com/mkleehammer/pyodbc/issues/1038) | 
 | Oracle | Oracle ODBC instant client 19.9 | 19.9 | Linux | **Works** | |
 | PostgreSQL | PostgreSQL Unicode(x64) | 12.01.00 | Linux | does not work | [loses fractional seconds](https://github.com/mkleehammer/pyodbc/issues/1023), otherwise no effect |
-| PostgreSQL | PostgreSQL Unicode(x64) | 13.02.00 | Windows | does not work | [loses fractional seconds](https://github.com/mkleehammer/pyodbc/issues/1023), otherwise no effect |
+| PostgreSQL | PostgreSQL Unicode(x64) | 13.02.00 | Windows | does not work | [loses fractional seconds](https://github.com/mkleehammer/pyodbc/issues/1023), [issue #1306](https://github.com/mkleehammer/pyodbc/issues/1306) |
 | SAP ASE (Sybase) | Adaptive Server Enterprise (ANSI) [libsybdrvodb-sqllen8.so] | 16.0.03.02 | Linux | **Works** | tested using `charset=utf8` |
 | SAP ASE (Sybase) | FreeTDS [libtdsodbc.so] | 01.01.0036 | Linux | crashes CPython interpreter | |
 | SQLite | SQLite3 ODBC Driver [sqlite3odbc.dll] | 0.9998 | Windows| crashes CPython interpreter | |
