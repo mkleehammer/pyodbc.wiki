@@ -244,7 +244,7 @@ Each row has the following columns:
 1. sql_datetime_sub
 1. char_octet_length
 1. ordinal_position
-1. is_nullable: One of SQL_NULLABLE, SQL_NO_NULLS, SQL_NULLS_UNKNOWN.
+1. is_nullable: One of SQL_NULLABLE, SQL_NO_NULLS, SQL_NULLABLE_UNKNOWN.
 
 Note that some ODBC drivers may include additional column metadata. For example, the PostgreSQL ODBC driver version 13.x also includes
 
