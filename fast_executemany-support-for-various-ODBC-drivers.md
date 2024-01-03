@@ -6,8 +6,8 @@ Not all ODBC drivers support *parameter arrays*, the internal ODBC mechanism tha
 | Microsoft Access | Microsoft Access Driver (*.mdb, *.accdb) | Access 2010 | Windows | crashes CPython interpreter | |
 | Microsoft SQL Server | ODBC Driver 17 for SQL Server | 17.x | Linux/Windows | **Works** | [local temporary tables](https://github.com/mkleehammer/pyodbc/wiki/Tips-and-Tricks-by-Database-Platform#using-fast_executemany-with-a-temporary-table), [TVPs](https://github.com/mkleehammer/pyodbc/issues/601), [performance inserting NULLs](https://github.com/mkleehammer/pyodbc/issues/741) |
 | Microsoft SQL Server | FreeTDS [libtdsodbc.so] | 01.00.0082 | Linux | crashes CPython interpreter | |
-| MySQL | MySQL ODBC 8.0 ANSI Driver | 8.0.28 | Windows | does not work | [throws 'Converting decimal loses precision' ProgrammingError for Decimal parameters](https://github.com/mkleehammer/pyodbc/issues/1038) |
-| MySQL | MySQL ODBC 8.0 Unicode Driver | 8.0.28 | Windows | does not work | [throws 'Converting decimal loses precision' ProgrammingError for Decimal parameters](https://github.com/mkleehammer/pyodbc/issues/1038) | 
+| MySQL | MySQL ODBC 8.2 ANSI Driver | 08.02.000 | Windows | does not work | [throws 'Converting decimal loses precision' ProgrammingError for Decimal parameters](https://github.com/mkleehammer/pyodbc/issues/1038) |
+| MySQL | MySQL ODBC 8.2 Unicode Driver | 08.02.000 | Windows | does not work | [throws 'Converting decimal loses precision' ProgrammingError for Decimal parameters](https://github.com/mkleehammer/pyodbc/issues/1038) | 
 | Oracle | Oracle ODBC instant client 19.9 | 19.9 | Linux | **Works** | |
 | PostgreSQL | PostgreSQL Unicode(x64) | 12.01.00 | Linux | does not work | [loses fractional seconds](https://github.com/mkleehammer/pyodbc/issues/1023), otherwise no effect |
 | PostgreSQL | PostgreSQL Unicode(x64) | 13.02.00 | Windows | does not work | [loses fractional seconds](https://github.com/mkleehammer/pyodbc/issues/1023), [issue #1306](https://github.com/mkleehammer/pyodbc/issues/1306) |
