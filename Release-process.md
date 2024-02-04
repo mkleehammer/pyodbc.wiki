@@ -29,11 +29,11 @@ Here are some guidelines on how to do a release of pyodbc to PyPi:
 
     The `/dist` directory will be used to store all the build files before uploading to PyPi.  In principle, any directory could serve this purpose but by convention `/dist` is used.
 
-1) From the Github Actions page, find the chosen commit in the "Build the release artifacts" workflow and download the two zipped artifacts "sdist" and "wheels" into your `/dist` directory.
+1) From the Github Actions page, find the chosen commit in the "Build the release artifacts" workflow and download all the zipped artifacts prefixed "sdist" and "wheels" into your `/dist` directory.
 
     https://github.com/mkleehammer/pyodbc/actions/workflows/artifacts_build.yml
 
-1) In your `/dist` directory, unzip the two zip files "sdist" and "wheels" to retrieve the sdist/wheel files within them.  Delete the zip files.
+1) In your `/dist` directory, unzip the sdist/wheels zip files to retrieve the sdist/wheel files within them.  Delete the zip files.
 
 1) From the command prompt, navigate to the top-level pyodbc directory and upload the contents of the `/dist` directory to the Test PyPi:
 
