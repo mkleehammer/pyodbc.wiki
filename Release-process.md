@@ -29,19 +29,11 @@ Here are some guidelines on how to do a release of pyodbc to PyPi:
 
     The `/dist` directory will be used to store all the build files before uploading to PyPi.  In principle, any directory could serve this purpose but by convention `/dist` is used.
 
-1) From the Github Actions page, find the chosen commit in the "Build the release artifacts" workflow and download the two zipped artifacts "sdist" and "wheels" into your `/dist` directory.  These artifacts cover all the files for Python 3.
+1) From the Github Actions page, find the chosen commit in the "Build the release artifacts" workflow and download the two zipped artifacts "sdist" and "wheels" into your `/dist` directory.
 
     https://github.com/mkleehammer/pyodbc/actions/workflows/artifacts_build.yml
 
-1) This step is only for Python 2.7 and will become obsolete when pyodbc no longer supports Python 2.7.
-
-    From the AppVeyor History page, find the chosen commit and download the artifacts for Python 2.7 (both 32-bit and 64-bit) into your `/dist` directory from the build page.
-
-    https://ci.appveyor.com/project/mkleehammer/pyodbc/history
-
-    (If there are no artifacts, go to the [Environment page in Settings](https://ci.appveyor.com/project/mkleehammer/pyodbc/settings/environment), and set the environment variable "APVYR_GENERATE_WHEELS" to "true", then re-build the commit from the build page.)
-
-1) In your `/dist` directory, unzip the two zip files "sdist" and "wheels" to retrieve the sdist/wheel files within them.  Delete the zip files.  Do NOT unzip the AppVeyor .tar.gz files.
+1) In your `/dist` directory, unzip the two zip files "sdist" and "wheels" to retrieve the sdist/wheel files within them.  Delete the zip files.
 
 1) From the command prompt, navigate to the top-level pyodbc directory and upload the contents of the `/dist` directory to the Test PyPi:
 
