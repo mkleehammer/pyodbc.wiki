@@ -18,22 +18,18 @@ If for some reason you need to build pyodbc from source — e.g., if `pip instal
 
 ### Installing on MacOSX
 
-Binary wheels for MacOSX are [published](https://pypi.org/project/pyodbc/#files) for most Python versions, so no further action is needed before installing pyodbc.
-
-Note: You may need to install [unixODBC](http://www.unixodbc.org/) as well, e.g. using `brew install unixodbc`.
-
-Macs with M1 ARM chips may need additional compiler and linker options set in order to install pyodbc:
+Binary wheels for MacOSX are [published](https://pypi.org/project/pyodbc/#files) for most Python versions and for both Intel and ARM processors (pyodbc v5.1.0 onwards).  However, before installing pyodbc make sure you have already installed a driver manager.  pyodbc does not provide a driver manager.  The recommended driver manager on Macs is [unixODBC](http://www.unixodbc.org/) so typically, pyodbc on MacOSX would be installed as follows:
 
 ~~~
 brew install unixodbc
-export LDFLAGS="-L/opt/homebrew/Cellar/unixodbc/[your version]/lib"
-export CPPFLAGS="-I/opt/homebrew/Cellar/unixodbc/[your version]/include"
 pip install pyodbc
 ~~~
 
-where `[your version]` would be, for example, `2.3.11`. Check the value with `odbcinst -j` (after installing unixODBC).
+To install pre-v5.1.0 pyodbc on ARM64 Macs, try compiling from the source distribution:
 
-Alternatively, if you're still getting errors, try installing directly from the source distribution instead by using `pip install --no-binary :all: pyodbc`.
+~~~
+pip install --no-binary=pyodbc pyodbc
+~~~
 
 ### Installing on Linux
 
