@@ -3,19 +3,19 @@ Here are some guidelines on how to do a release of pyodbc to PyPi:
 ### Prerequisites
 1) You'll need an account on the Python Package Index ([PyPi](https://pypi.org/)) website, with the privileges to upload files to the pyodbc project.
 
-1) (Optional) an account on the Test Python Package Index ([Test PyPi](https://test.pypi.org/)) website, with the privileges to upload files to the pyodbc project.  Note, accounts on PyPi and Test PyPi are completely separate.  You'll need two accounts.
+1) (optional) An account on the Test Python Package Index ([Test PyPi](https://test.pypi.org/)) website, with the privileges to upload files to the pyodbc project.  Note, accounts on PyPi and Test PyPi are completely separate.  You'll need two accounts.
 
 1) The Python `twine` utility for uploading build files to PyPi.  It's recommended to install this using `pipx` so it is universally available but doesn't pollute your system Python installation(s).
 
 ### Process
 
-1) Check the package version for the new release in `setup.py` (see the VERSION constant).  If that value is not correct, change it and commit, then wait for the CI pipelines to complete (manually triggering them if necessary).  The package version should be [PEP-440](https://peps.python.org/pep-0440/#public-version-identifiers) compliant, for example "5.2.0".
+1) Set the pyodbc package version.  Check the package version for the new release in the `pyproject.toml` file (see the `version` field under `[project]`).  If that value is not correct, change it, commit and push.  The package version should be [PEP-440](https://peps.python.org/pep-0440/#public-version-identifiers) compliant, for example "5.2.0".
 
-1) Choose the git commit that will be used for the release.  This will almost always be the head of the `master` branch, but it can theoretically be any commit.  Take a note of the commit number ("SHA").
+1) Choose the git commit that will be used for the release.  This will almost always be the head of the `master` branch (and the commit from the previous step), but it can theoretically be any commit.  Take a note of the commit number ("SHA").
 
     https://github.com/mkleehammer/pyodbc/commits/master
 
-1) In your local pyodbc repository, create an annotated git tag for the chosen commit, as follows:
+1) Create a git tag for the chosen commit.  This tag should typically be exactly the same as the package version from the first step.  In your local pyodbc repository, create the annotated tag with:
 
     `git tag --annotate <package version> <commit SHA>`
 
@@ -25,34 +25,40 @@ Here are some guidelines on how to do a release of pyodbc to PyPi:
 
     Push this tag to Github.
 
-1) In your local pyodbc repository, delete all the files in the top-level `/dist` directory (create the `/dist` directory if necessary).
-
-    The `/dist` directory will be used to store all the build files before uploading to PyPi.  In principle, any directory could serve this purpose but by convention `/dist` is used.
-
-1) From the Github Actions page, find the chosen commit in the "Build the release artifacts" workflow and download all the zipped artifacts prefixed "sdist" and "wheels" into your `/dist` directory.
+1) Build the artifacts.  From the Github Actions page, navigate to the "Build the release artifacts" workflow page:
 
     https://github.com/mkleehammer/pyodbc/actions/workflows/artifacts_build.yml
 
-1) In your `/dist` directory, unzip the sdist/wheels zip files to retrieve the sdist/wheel files within them.  Delete the zip files.
+   Click on the grayed-out button "Run workflow" (on the right) and choose the relevant tag/commit from the revealed dropdown.  You will probably want to choose the tag you created in the previous step.  Click on the green button "Run workflow".  GitHub Actions will then start to build all the release artifacts.  Wait for this to complete, it takes about 10 minutes.  You can follow progress by clicking on the new workflow link (with the brown dot next to it).
 
-1) From the command prompt, navigate to the top-level pyodbc directory and upload the contents of the `/dist` directory to the Test PyPi:
+1) Download the build artifacts.  In your local pyodbc repository, delete all the files in the top-level `/dist` directory (create the `/dist` directory if necessary).
+
+    The `/dist` directory will be used to store all the build files before uploading to PyPi.  In principle, any directory could serve this purpose but by convention `/dist` is used.
+
+    At this point, you will probably be in the correct Github Actions build page already from the previous step, but if necessary, navigate to the Github Actions "Build the release artifacts" [page](https://github.com/mkleehammer/pyodbc/actions/workflows/artifacts_build.yml), find the relevant tag, and click on the workflow to see the details of the run.
+
+    Scroll to the "Artifacts" section at the bottom of the page and download all the zipped artifacts prefixed "sdist" and "wheels" into your `/dist` directory.
+
+1) In your `/dist` directory, unzip the sdist/wheels zip files.  Delete the zip files.  At this point, this directory should have nothing in it except the contents of the zip files.
+
+1) (optional) Upload to Test PyPi.  From the command prompt, navigate to the top-level pyodbc directory and upload the contents of the `/dist` directory to the Test PyPi:
 
     `twine upload -r testpypi dist/*`
 
     Check Test PyPi (https://test.pypi.org/project/pyodbc/) to make sure the files were uploaded successfully.
 
-1) If the upload to Test PyPi is successful, upload the same contents of the `/dist` directory to the real PyPi.
+1) Upload to PyPi.  From the command prompt, navigate to the top-level pyodbc directory and upload the contents of the `/dist` directory to the real PyPi.
 
     Bear in mind, you get only one shot at this!  You can't replace files in PyPi, so make sure you get this right first time:
 
     `twine upload dist/*`
 
-    Check the real PyPi (https://pypi.org/project/pyodbc/) to make sure the files were uploaded successfully.
+    Check PyPi (https://pypi.org/project/pyodbc/) to make sure the files were uploaded successfully.
 
 1) Create release notes from the Github portal, based on the git tag created earlier.  This will be the main source of information about the release so make it reasonably comprehensive.
 
     https://github.com/mkleehammer/pyodbc/releases
 
-1) Finally and optionally, increment the VERSION constant in `setup.py` to the next release, and commit.  For example, from "5.2.0" to "5.3.0".  This helps to ensure there's no confusion about newly-generated build files.
+1) (optional) Finally, increment the `version` field in `pyproject.toml` to the next release, and commit.  For example, from "5.2.0" to "5.3.0".  This helps to ensure there's no confusion about build files generated after this release.
 
    And that's it!
