@@ -5,7 +5,7 @@ Here are some guidelines on how to do a release of pyodbc to PyPi:
 
 1) (optional) An account on the Test Python Package Index ([Test PyPi](https://test.pypi.org/)) website, with the privileges to upload files to the pyodbc project.  Note, accounts on PyPi and Test PyPi are completely separate.  You'll need two accounts.
 
-1) The Python `twine` utility for uploading build files to PyPi.  It's recommended to install this using `pipx` so it is universally available but doesn't pollute your system Python installation(s).
+1) The Python `twine` utility for uploading release files to PyPi.  It's recommended to install this using `pipx` so it is universally available but doesn't pollute your system Python installation(s).
 
 ### Process
 
@@ -29,13 +29,13 @@ Here are some guidelines on how to do a release of pyodbc to PyPi:
 
     https://github.com/mkleehammer/pyodbc/actions/workflows/artifacts_build.yml
 
-   Click on the grayed-out button "Run workflow" (on the right) and choose the relevant tag/commit from the revealed dropdown.  You will probably want to choose the tag you created in the previous step.  Click on the green button "Run workflow".  GitHub Actions will then start to build all the release artifacts.  Wait for this to complete, it takes about 10 minutes.  You can follow progress by clicking on the new workflow link (with the brown dot next to it).
+   Click on the gray button "Run workflow" (on the right) and choose the relevant tag/commit from the revealed dropdown.  You will probably want to choose the tag you created in the previous step.  Click on the green button "Run workflow".  GitHub Actions will then start to build all the release artifacts.  Wait for this to complete, it takes about 10 minutes.  You can follow progress by clicking on the new workflow link (with the brown dot next to it).
 
-1) Download the build artifacts.  In your local pyodbc repository, delete all the files in the top-level `/dist` directory (create the `/dist` directory if necessary).
+1) Download the release artifacts.  In your local pyodbc repository, delete all the files in the top-level `/dist` directory (create the `/dist` directory if necessary).
 
-    The `/dist` directory will be used to store all the build files before uploading to PyPi.  In principle, any directory could serve this purpose but by convention `/dist` is used.
+    The `/dist` directory will be used to store all the release files before uploading to PyPi.  In principle, any directory could serve this purpose but by convention `/dist` is used.
 
-    At this point, you will probably be in the correct Github Actions build page already from the previous step, but if necessary, navigate to the Github Actions "Build the release artifacts" [page](https://github.com/mkleehammer/pyodbc/actions/workflows/artifacts_build.yml), find the relevant tag, and click on the workflow to see the details of the run.
+    At this point, you will probably still be in the correct Github Actions workflow run page already from the previous step, but if necessary, navigate to the Github Actions "Build the release artifacts" [page](https://github.com/mkleehammer/pyodbc/actions/workflows/artifacts_build.yml), find the relevant tag, and click on the workflow run to see the details of the run.
 
     Scroll to the "Artifacts" section at the bottom of the page and download all the zipped artifacts prefixed "sdist" and "wheels" into your `/dist` directory.
 
@@ -59,6 +59,6 @@ Here are some guidelines on how to do a release of pyodbc to PyPi:
 
     https://github.com/mkleehammer/pyodbc/releases
 
-1) (optional) Finally, increment the `version` field in `pyproject.toml` to the next release, and commit.  For example, from "5.2.0" to "5.3.0".  This helps to ensure there's no confusion about build files generated after this release.
+1) (optional) Finally, increment the `version` field in `pyproject.toml` to the next release, and commit.  For example, from "5.2.0" to "5.3.0".  This helps to ensure there's no confusion about release files generated after this release.
 
    And that's it!
