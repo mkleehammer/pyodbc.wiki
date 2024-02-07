@@ -30,6 +30,7 @@ In a conda environment, use `conda install unixodbc` instead of `brew install un
 To install pre-v5.1.0 pyodbc on ARM64 Macs, try compiling from the source distribution:
 
 ~~~
+brew install unixodbc
 pip install --no-binary=pyodbc pyodbc
 ~~~
 
