@@ -219,60 +219,68 @@ This is not a deficiency of pyodbc or ODBC; the same error occurs if we try to s
 
 ### Passing row-oriented parameter data as a JSON string
 
-With SQL Server 2016+ we can use `.execute()` and pass row-oriented parameter data as a JSON string instead of using `.executemany()` and passing a list of tuples. Not only can this be considerably [faster](https://stackoverflow.com/questions/69137546/how-to-save-15-000-records-quickly-in-sql-server/69137719#comment122207808_69137719) but it can also work around issues where `.executemany()` is not suitable.
+With SQL Server 2016+ we can use `OPENJSON()` and pass row-oriented parameter data as a JSON string instead of passing a list of tuples. Not only can this be considerably [faster](https://stackoverflow.com/questions/69137546/how-to-save-15-000-records-quickly-in-sql-server/69137719#comment122207808_69137719) but it can also work around issues with tuple-based TVP data like the one discussed [here](https://github.com/mkleehammer/pyodbc/issues/596).
 
-For example, if we have an INSERT statement with an OUTPUT clause to return the inserted identity PK values, using the following code with the default `fast_executemany = False` only returns the last `id` value
+For example, given a user-defined table type
 
-```python
-crsr = cnxn.cursor()
-
-crsr.execute("DROP TABLE IF EXISTS person")
-crsr.execute(
-    "CREATE TABLE person ( "
-    "id int identity primary key, "
-    "fname nvarchar(50), "
-    "lname nvarchar(50) "
-    ")"
+```sql
+CREATE TYPE dbo.my_table_type AS TABLE 
+(
+    id int NOT NULL, 
+    txt nvarchar(50) NULL, 
+    PRIMARY KEY (id)
 )
-
-sql = """\
-INSERT INTO person (fname, lname)
-OUTPUT inserted.id
-VALUES (?, ?)
-"""
-rows_to_insert = [("Homer", "Simpson"), ("Ned", "Flanders")]
-crsr.executemany(sql, rows_to_insert)
-inserted_ids = crsr.fetchall()
-print(inserted_ids)  # [(2, )]
 ```
 
-If we try that same code with `fast_executemany = True` we just get an error
+and a stored procedure that consumes it
 
-> pyodbc.ProgrammingError: No results.  Previous SQL was not a query.
+```sql
+CREATE PROCEDURE echo_tvp 
+    @tvp dbo.my_table_type READONLY
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT * FROM @tvp;
+END
+```
 
-However, if we convert the parameter data to JSON (list of dicts), turn that into a string using `json.dumps()` and call `.execute()` with an INSERT that uses OPENJSON then we can retrieve all of the inserted id values
+this works (no `None` in the first row)
 
 ```python
-cols_to_insert = ["fname", "lname"]
-rows_as_json = [
-    {col_name: row[i] for i, col_name in enumerate(cols_to_insert)}
-    for row in rows_to_insert
-]
-print(rows_as_json)
-# [{'fname': 'Homer', 'lname': 'Simpson'}, {'fname': 'Ned', 'lname': 'Flanders'}]
+tvp_data = [(1, "Alfa"), (2, "Bravo")]
+results = crsr.execute("EXEC echo_tvp ?", (tvp_data,)).fetchall()
+print(results)
+# [(1, 'Alfa'), (2, 'Bravo')]
+```
+
+but this fails
+
+```python
+tvp_data = [(1, None), (2, "Bravo")]
+results = crsr.execute("EXEC echo_tvp ?", (tvp_data,)).fetchall()
+# Invalid SQL data type (0) (SQLBindParameter)
+```
+
+However, with SQL Server 2016+ this works
+
+```python
+tvp_data = [(1, None), (2, "Bravo")]
+tvp_json = [dict(zip(["id", "txt"], row)) for row in tvp_data]
 
 sql = """\
-INSERT INTO person (fname, lname)
-OUTPUT inserted.id
-SELECT fname, lname FROM
-    OPENJSON(?)
-        WITH (
-            fname nvarchar(50) '$.fname',
-            lname nvarchar(50) '$.lname'
-        )
+SET NOCOUNT ON;
+DECLARE @tvp dbo.my_table_type;
+INSERT INTO @tvp (id, txt)
+SELECT id, txt FROM OPENJSON(?)
+WITH (
+    id int '$.id',
+    txt nvarchar(50) '$.txt'
+);
+EXEC echo_tvp @tvp
 """
-inserted_ids = crsr.execute(sql, json.dumps(rows_as_json)).fetchall()
-print(inserted_ids)  # [(1, ), (2, )]
+results = crsr.execute(sql, json.dumps(tvp_json, default=str)).fetchall()
+print(results)
+# [(1, None), (2, 'Bravo')]
 ```
 
 ### Speeding up filtering of indexed varchar columns
