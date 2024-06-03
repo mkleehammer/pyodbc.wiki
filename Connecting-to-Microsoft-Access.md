@@ -42,4 +42,4 @@ For each, you need to pass in the name of an access file that can be used.  Empt
 
 ## Access Info
 
-[Microsoft Access Specifications and Limitations](http://office.microsoft.com/en-ca/access-help/access-2010-specifications-HA010341462.aspx)
+[Microsoft Access Specifications and Limitations](https://support.microsoft.com/en-gb/office/access-specifications-0cf3c66f-9cf2-4e32-9568-98c1025bb47c)
