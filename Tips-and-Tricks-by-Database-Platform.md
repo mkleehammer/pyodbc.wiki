@@ -325,7 +325,7 @@ The most recent (as of August 2024) updates to both unixODBC and pyodbc have cha
 
 **unixODBC == 2.3.11** — pyodbc defaults to `pyodbc.pooling = True` but unixODBC ignores that setting, so connection pooling is disabled by default. Adding `Pooling = Yes` to the `[ODBC]` section of odbcinst.ini enables connection pooling. Details in the unixODBC documentation [here](https://www.unixodbc.org/doc/conn_pool.html).
 
-**unixODBC >= 2.3.12** — unixODBC now respects the `pyodbc.pooling` setting, so connection pooling is enabled by default. Pooling can be completely disabled by setting `pyodbc.pooling = False` before the first connection. Pooling can be disabled for a specific driver by adding `CPTimeout = -1` (not 0, as currently documented) to the driver's section of odbcinst.ini. Note that the `pyodbc.pooling` setting takes precedence over the `Pooling = Yes/No` setting in odbcinst.ini, so the latter has no effect.
+**unixODBC >= 2.3.12** — unixODBC now respects the `pyodbc.pooling` setting, so connection pooling is enabled by default. Pooling can be completely disabled by setting `pyodbc.pooling = False` before the first connection. Pooling can be disabled for a specific driver by adding `CPTimeout = -1` (not 0, as currently documented) to the driver's section of odbcinst.ini. Note that `pyodbc.pooling = True` takes precedence over the `Pooling = Yes/No` setting in odbcinst.ini.
 
 For more detailed discussion, see [Issue 774](https://github.com/mkleehammer/pyodbc/issues/774).
 
