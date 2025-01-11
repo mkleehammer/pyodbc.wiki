@@ -1,4 +1,4 @@
-Row objects are returned from Cursor fetch functions. As specified in the DB API, they are tuple-like.
+Row objects are returned from Cursor fetch functions. As specified in the DB API, they are tuple-like.  Row objects can be pickled (unlike connections and cursors).
 ```python
 row = cursor.fetchone()
 print(row[0])
