@@ -1,15 +1,15 @@
-Once a connection to the database has been established using the pyodbc [connect()](The-pyodbc-Module#connect) function, connection objects are used to manage operations on that connection. Each connection object manages a single ODBC connection (specifically a single HDBC). Connections also manage database transactions.
+Once a connection to the database has been established using the pyodbc [connect()](The-pyodbc-Module#connect) function, connection objects are used to manage operations on that connection. Each connection object manages a single ODBC connection (specifically a single HDBC). Connections also manage database transactions.  Connection objects cannot be pickled.
 
 For reference, the Python DB API for connections is [here](https://www.python.org/dev/peps/pep-0249/#connection-objects).
 
 ## Connection Attributes
 
 ### autocommit
-Setting `autocommit` True will cause the database to issue a commit after each SQL statement, otherwise database transactions will have to be explicity committed. As per the [Python DB API](https://www.python.org/dev/peps/pep-0249/), the default value is False (even though the ODBC default value is [True](https://msdn.microsoft.com/en-us/library/ms131281.aspx)).  Typically, you will probably want to set `autocommit` True when creating a connection.
+Default is False.  Setting `autocommit` True will cause the database to issue a commit after each SQL statement, otherwise database transactions will have to be explicitly committed.  Per the [Python DB API](https://www.python.org/dev/peps/pep-0249/), the default value is False even though the ODBC default value is [True](https://learn.microsoft.com/en-us/sql/relational-databases/native-client/odbc/performing-transactions-in-odbc).  Typically, you will want to set `autocommit` True when creating a connection.
 
 This value can be changed on a connection dynamically (e.g. `cnxn.autocommit = True`), and all subsequent SQL statements will be executed using the new setting.
 
-Auto-commit typically needs to be `True` for DDL operations that cannot be rolled-back, e.g. dropping a database.
+Auto-commit typically needs to be True for DDL operations that cannot be rolled-back, e.g. dropping a database.
 
 ### searchescape
 The ODBC search pattern escape character, as returned by [SQLGetInfo](https://msdn.microsoft.com/en-us/library/ms711681%28v=vs.85%29.aspx)(SQL\_SEARCH\_PATTERN\_ESCAPE), used to escape special characters such as '%' and ''. These are driver specific.
