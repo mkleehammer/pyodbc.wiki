@@ -1,4 +1,4 @@
-The Cursor object represents a database cursor, which is typically used to manage the context of a fetch operation. Database cursors map to ODBC HSTMTs. Cursors created from the same connection are not isolated, i.e. any changes done to the database by one cursor are immediately visible by the other cursors.  Note, cursors do not manage database transactions, transactions are committed and rolled-back from the connection.
+The Cursor object represents a database cursor, which is typically used to manage the context of a fetch operation. Database cursors map to ODBC HSTMTs. Cursors created from the same connection are not isolated, i.e. any changes done to the database by one cursor are immediately visible by the other cursors.  Note, cursors do not manage database transactions, transactions are committed and rolled-back at the Connection level.  Cursor objects cannot be pickled.
 
 ## Cursor Attributes
 
