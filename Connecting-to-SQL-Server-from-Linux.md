@@ -30,7 +30,7 @@ NOTES:
     Server      = mydbserver.mycompany.com,49242
     ```
 
-1. Microsoft's ODBC drivers for Linux cannot resolve instance names, so this won't work from a Linux client:
+1. Older versions of Microsoft's ODBC drivers for Linux (pre-17.4) cannot resolve instance names, so this might not work from a Linux client:
 
     ```
     Server      = mydbserver.mycompany.com\SQLEXPRESS
