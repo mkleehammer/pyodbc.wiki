@@ -319,13 +319,13 @@ SELECT id FROM million_rows WHERE varchar_col = 'row012345'
 
 ### unixODBC connection pooling
 
-The most recent (as of August 2024) updates to both unixODBC and pyodbc have changed the behaviour of connection pooling under unixODBC. With libmsodbcsql-18.4.so.1.1 (ODBC Driver 18 for SQL Server) and pyodbc >= 5.1.0:
+The most recent (as of August 2024) updates to both unixODBC and pyodbc have changed the default behaviour of connection pooling under unixODBC. With libmsodbcsql-18.4.so.1.1 (ODBC Driver 18 for SQL Server) and pyodbc >= 5.1.0:
 
 **unixODBC <= 2.3.9** — Connection pooling does not work at all. pyodbc uses wide (Unicode) connection functions and unixODBC did not start supporting those for connection pooling until 2.3.10.
 
-**unixODBC == 2.3.11** — pyodbc defaults to `pyodbc.pooling = True` but unixODBC ignores that setting, so connection pooling is disabled by default. Adding `Pooling = Yes` to the `[ODBC]` section of odbcinst.ini enables connection pooling. Details in the unixODBC documentation [here](https://www.unixodbc.org/doc/conn_pool.html).
+**unixODBC == 2.3.11** — pyodbc defaults to `pyodbc.pooling = True` but unixODBC ignores that setting, so connection pooling is globally disabled by default. Adding `Pooling = Yes` to the `[ODBC]` section of odbcinst.ini enables connection pooling. Details in the unixODBC documentation [here](https://www.unixodbc.org/doc/conn_pool.html).
 
-**unixODBC >= 2.3.12** — unixODBC now respects the `pyodbc.pooling` setting, so connection pooling is enabled by default. Pooling can be completely disabled by setting `pyodbc.pooling = False` before the first connection. Pooling can be disabled for a specific driver by adding `CPTimeout = -1` (not 0, as currently documented) to the driver's section of odbcinst.ini. Note that `pyodbc.pooling = True` takes precedence over the `Pooling = Yes/No` setting in odbcinst.ini.
+**unixODBC >= 2.3.12** — unixODBC now respects the `pyodbc.pooling` setting, so connection pooling is globally enabled by default. However, we still have to activate pooling for the relevant driver entry in odbcinst.ini by adding a `CPTimeout` value, e.g., `CPTimeout = 120` for a timeout of 2 minutes. (NB: `CPTimeout = 0` effectively disables pooling; it does not set the timeout to "never".) Pooling can be completely disabled by setting `pyodbc.pooling = False` before the first connection. Note that `pyodbc.pooling = True` takes precedence over the `Pooling = Yes/No` setting in odbcinst.ini.
 
 For more detailed discussion, see [Issue 774](https://github.com/mkleehammer/pyodbc/issues/774).
 
