@@ -1,18 +1,15 @@
 ### Overview
 
 #### Obtaining Source
-The source for released versions are provided in zip files on the front page of this repository.
-
-If you are going to work on pyodbc (changes are welcome!), best fork the repository from github so I can easily pull changes from your fork.
-
-If you want an unreleased version from github but don't have git installed, choose the branch and commit you want and use the download button. It will offer you a tar or zip file.
+If you just want to download the source code without using Git, you can do so by clicking on the green Code button on the Github homepage and choosing the "Download ZIP" option.  Typically though, you will probably want to clone or fork the pyodbc Git repository to your local computer.  If your intention is to create improvements to pyodbc in the form of a Pull Request, fork the repository rather than clone it.
 
 #### Compiling
-If you have the appropriate C++ compiler installed (see below), run the following in the pyodbc top-level directory (i.e. where `setup.py` lives):
+If you have the appropriate C++ compiler installed (see below), run the following in the pyodbc top-level directory (i.e. where `pyproject.toml` lives):
 
 ```
-# generally best to use the latest pip and setuptools
+# it's generally best to use the latest pip and setuptools, so first:
 python -m pip install --upgrade pip setuptools
+
 # install pyodbc using the contents of the current directory (".")
 python -m pip install --force-reinstall .
 ```
@@ -23,18 +20,14 @@ If you wish to build the install files first before installing them in the `site
 
 ```
 python -m pip install --upgrade build wheel
+
 python -m build .
 python -m pip install --force-reinstall <path-to-the-wheel-in-the-dist-folder>
 ```
 
-#### Version
-pyodbc uses git tags in the format _major.minor.patch_ for versioning. If the commit being built has a tag, such as "3.0.7", then that is used for the version. If the commit is not tagged, then it is assumed that the commit is a beta for an upcoming release. The patch number is incremented, such as "3.0.7", and the number of commits since the previous release is appended: 3.0.7-beta3.
+#### Module Version
+pyodbc uses [standard semantic versioning](https://packaging.python.org/en/latest/discussions/versioning/#semantic-versioning) in the format _major.minor.patch_.  The build script will use the `project.version` value in the `pyproject.toml` file, e.g. "5.2.1".
 
-If you are building from inside a git repository, the build script will automatically determine the correct version from the tags (using git describe).
-
-If you downloaded the source as a zip from the front page, the version will be in the text file PGK-INFO. The build script will read the version from that text file.
-
-If the version cannot be determined for some reason, you will see a warning about this and the script will build version 2.1.0. Do not distribute this version since you won't be able to track its actual version!
 
 ### Operating Systems
 
@@ -55,7 +48,7 @@ Install pyodbc from a command prompt using the commands in the "Compiling" secti
 
 #### macOS
 
-You'll need the ODBC header files from unixODBC:
+You'll need ODBC header files (sqlext.h, etc.) before you can compile pyodbc.  The easiest way to get these is by installing the driver manager unixODBC (which you will need anyway to call your database), hence:
 
 ```
 brew install unixodbc
