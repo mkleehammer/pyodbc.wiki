@@ -24,13 +24,13 @@
   * [Cursor](Cursor)
   * [Row](Row)
   * [Exceptions](Exceptions)
-* Background
+* Background reference
   * [Drivers and Driver Managers](Drivers-and-Driver-Managers)
   * [Managing database transactions](Database-Transaction-Management)
   * [Data type conversions from Python to ODBC and back](Data-Types)
-  * [Unicode](Unicode)
 * Using pyodbc
   * [Features beyond the standard database API](Features-beyond-the-DB-API)
+  * [Unicode](Unicode)
   * [fast_executemany support for various ODBC drivers](fast_executemany-support-for-various-ODBC-drivers)
   * [Using an Output Converter function](Using-an-Output-Converter-function)
   * [Calling Stored Procedures](Calling-Stored-Procedures)
