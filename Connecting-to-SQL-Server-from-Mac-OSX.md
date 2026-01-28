@@ -44,7 +44,7 @@ brew install freetds
 
 #### Edit the freetds.conf configuration file
 
-Ensure the `freetds.conf` file is located in directory `/usr/local/etc/`, which will be a symlink to the actual file as installed by Homebrew.  Check the specific location of the `freetds.conf` file by running `tsql -C`.  The default file already contains a standard example configuration, but all you need to do is add your server information to the end, as follows:
+Ensure the `freetds.conf` file is located in directory `/usr/local/etc/` (newer versions of brew install this file in the /opt/homebrew/etc/ directory!), which will be a symlink to the actual file as installed by Homebrew.  Check the specific location of the `freetds.conf` file by running `tsql -C`.  The default file already contains a standard example configuration, but all you need to do is add your server information to the end, as follows:
 
 ```
 [MYMSSQL]
@@ -66,13 +66,17 @@ At this point you can run SQL queries, e.g. "SELECT @@VERSION" but you'll need t
 
 #### Edit the odbcinst.ini and odbc.ini configuration files
 
-Run `odbcinst -j` to get the location of the `odbcinst.ini` and `odbc.ini` files (probably in directory `/usr/local/etc/`). Edit `odbcinst.ini` to include the following:
+Run `odbcinst -j` to get the location of the `odbcinst.ini` and `odbc.ini` files (older installations of brew in the directory `/usr/local/etc/`, newer installations in /opt/homebrew/etc/). Edit `odbcinst.ini` to include the following:
 
 ```
 [FreeTDS]
 Description=FreeTDS Driver for Linux & MSSQL
-Driver=/usr/local/lib/libtdsodbc.so
-Setup=/usr/local/lib/libtdsodbc.so
+# Old brew installation:
+# Driver=/usr/local/lib/libtdsodbc.so
+# Setup=/usr/local/lib/libtdsodbc.so
+# New installation:
+Driver=/opt/homebrew/lib/libtdsodbc.so
+Setup=/opt/homebrew/lib/libtdsodbc.so
 UsageCount=1
 ```
 
