@@ -329,6 +329,14 @@ The most recent (as of August 2024) updates to both unixODBC and pyodbc have cha
 
 For more detailed discussion, see [Issue 774](https://github.com/mkleehammer/pyodbc/issues/774).
 
+Note also that for best results your code should execute
+
+```python
+pyodbc.odbcversion = "3.8"
+```
+
+as early as possible, before you open any connections.
+
 
 ## Sybase
 
