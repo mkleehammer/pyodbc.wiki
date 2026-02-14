@@ -2,6 +2,7 @@
 * [Installing pyodbc](Install)
 * [Getting started](Getting-started)
 * [Connecting to databases](Connecting-to-databases)
+  * [FileMaker Pro](Connecting-to-FileMaker-Pro)
   * [Google BigQuery](Connecting-to-Google-BigQuery)
   * [Hive from Ubuntu / Debian](Connecting-to-Hive-from-Ubuntu-Debian)
   * [Microsoft Access](Connecting-to-Microsoft-Access)
