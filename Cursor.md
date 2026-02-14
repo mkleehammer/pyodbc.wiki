@@ -60,6 +60,19 @@ count = cursor.execute("delete from users where user_id=1").rowcount
 ```
 As suggested in the DB API, the last prepared statement is kept and reused if you execute the same SQL again, making executing the same SQL with different parameters more efficient.
 
+If your SQL query returns multiple result sets, you must call `nextset()` on the cursor to retrieve all the result sets otherwise subsequent behavior will be unpredictable.  For example, with the following query:
+```
+cursor.execute("select 'A' as a; select 'B' as b; select 'C' as c")
+```
+retrieve all three result sets with the following:
+```
+# the fetched rows will be [('A',)], then [('B',)], and finally [('C',)]
+while True:
+   rows = cursor.fetchall()
+   if not cursor.nextset():
+       break
+```
+
 ### executemany(sql, *params), with fast_executemany=False (the default)
 
 Executes the same SQL statement for each set of parameters, returning None. The single `params` parameter must be a sequence of sequences, or a generator of sequences.
@@ -172,9 +185,37 @@ Skips the next `count` records in the query by calling [SQLFetchScroll](https://
 For convenience, skip(0) is accepted and will do nothing.
 
 ### nextset()
-This method will make the cursor skip to the next available result set, discarding any remaining rows from the current result set. If there are no more result sets, the method returns False. Otherwise, it returns a True and subsequent calls to the fetch methods will return rows from the next result set.
+This method will make the cursor skip to the next available result set, discarding any remaining rows from the current result set. If there are no more result sets, the method returns False. Otherwise, it returns True and any subsequent calls to the "fetch" methods will return rows from the next result set.
 
-This method is primarily used if you have stored procedures that return multiple results.
+For example, the following query contains three SELECT statements and hence returns three result sets:
+```
+sql = (
+    "SELECT 'A1' AS a UNION SELECT 'A2' UNION SELECT 'A3'; "
+    "SELECT 'B1' AS b UNION SELECT 'B2'; "
+    "SELECT 'C1' AS c"
+)
+cursor.execute(sql)
+```
+Those result sets can be retrieved with the following:
+```
+# if you know upfront how many result sets to retrieve:
+rows = cursor.fetchall()
+cursor.nextset()
+rows = cursor.fetchall()
+cursor.nextset()
+rows = cursor.fetchall()
+
+# or, more generally:
+while True:
+   rows = cursor.fetchall()
+   if not cursor.nextset():
+       break
+```
+The fetched rows will be
+1. `[('A1',), ('A2',), ('A3',)]`
+1. `[('B1',), ('B2',)]`
+1. `[('C1',)]`
+
 
 ### close()
 Closes the cursor. A ProgrammingError exception will be raised if any operation is attempted with the cursor.
