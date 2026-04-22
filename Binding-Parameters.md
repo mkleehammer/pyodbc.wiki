@@ -73,7 +73,7 @@ char column if the parameter is not space padded.
 ```python
 val = 'test'
 c.execute("create table t1(s char(10))")
-c.execute("insert into t1 values (?)")
+c.execute("insert into t1 values (?)", val)
 c.execute("select count(*) from t1 where s=?", val) # returns zero
 ```
 
