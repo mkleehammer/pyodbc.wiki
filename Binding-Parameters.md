@@ -33,6 +33,19 @@ It is important to note that SQLDescribeParam is not supported by a lot of drive
 checked and stored in the "connection info" and made available at
 `cnxn->supports_describeparam`.
 
+Driver | Supported?
+--- | :---:
+DB2 | ✅
+Informix (IBM driver) | ✅
+Informix (OneDB driver) | ✅
+MySQL | ❌
+Oracle | ✅
+PostgreSQL | ❌
+SQL Server (FreeTDS driver < 1.5.16) | ❌
+SQL Server (FreeTDS driver >= 1.5.16) | ✅
+SQL Server (Microsoft driver) | ✅
+SQLite | ✅
+
 #### SQL Server Cached Query Plans
 
 SQL Server creates and caches a new query plan for the same prepared SQL if the parameter
@@ -107,7 +120,7 @@ and uses SQL_LONGVARCHAR for anything longer than that.
 
 ### Solutions and Workarounds
 
-The only solution I know of for the NULL and CHAR issues are to prepare an examine the
+The only solution I know of for the NULL and CHAR issues is to prepare and examine the
 parameters.  If the database cannot tell us the type, use VARCHAR and length 1 for `None` and
 the data length of strings.
 
