@@ -36,7 +36,7 @@ There are two primary features of the connection object:
 
 #### commit
 
-Unless you have enabled autocommit (in the pyodbc.connect() function or with cnxn.autocommit), all uncommitted work will be discarded when the Connection object is closed. You must call cnxn.commit() or your work will be lost! <sup><a href="#fn1" id="ref1">[1]</a></sup>
+Unless you have enabled autocommit (in the pyodbc.connect() function or with cnxn.autocommit), all uncommitted work will be discarded when the Connection object is closed. You must call cnxn.commit() or your work will be lost! <sup><a href="#user-content-footnotes" id="ref1">[1]</a></sup>
 
 ```python
 cnxn = pyodbc.connect(...)
@@ -108,9 +108,6 @@ Row objects do not reference their creating cursor, so it is valid to use rows a
 <br><br>
 <hr>
 
-**Footnotes:**
+## Footnotes
 
-<ol>
-<li id="fn1">With some drivers this is not always true, and you may find your DDL statements (for example, `CREATE TABLE ...`) committed behind your back. <a href="#ref1" title="Jump back to text">↩</a></li>
-</ol>
-
+1. With some drivers this is not always true, and you may find your DDL statements (for example, `CREATE TABLE ...`) committed behind your back. <a href="#user-content-commit" title="Jump back to text">↩</a>
