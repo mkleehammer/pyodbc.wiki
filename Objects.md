@@ -36,7 +36,8 @@ There are two primary features of the connection object:
 
 #### commit
 
-Unless you have enabled autocommit (in the pyodbc.connect() function or with cnxn.autocommit), all uncommitted work will be discarded when the Connection object is closed. You must call cnxn.commit() or your work will be lost!
+Unless you have enabled autocommit (in the pyodbc.connect() function or with cnxn.autocommit), all uncommitted work will be discarded when the Connection object is closed. You must call cnxn.commit() or your work will be lost! <sup><a href="#fn1" id="ref1">[1]</a></sup>
+
 ```python
 cnxn = pyodbc.connect(...)
 # do work here...
@@ -104,3 +105,12 @@ for row in rows:
 Row objects are tuple-like, as specified by the DB API, but also support accessing columns by name. The names of the columns is described by Cursor.description.
 
 Row objects do not reference their creating cursor, so it is valid to use rows after closing the cursor and connection. Each row has a cursor_description attribute which is the same as the Cursor.description from the row's cursor, so it is accessible without the cursor.
+<br><br>
+<hr>
+
+**Footnotes:**
+
+<ol>
+<li id="fn1">With some drivers this is not always true, and you may find your DDL statements (for example, `CREATE TABLE ...`) committed behind your back. <a href="#ref1" title="Jump back to text">↩</a></li>
+</ol>
+
