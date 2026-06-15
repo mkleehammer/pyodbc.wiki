@@ -10,7 +10,7 @@ Microsoft have written and distributed multiple ODBC drivers, compatible with [d
 * {ODBC Driver 13 for SQL Server} - supports SQL Server 2008 through 2016
 * {ODBC Driver 13.1 for SQL Server} - supports SQL Server 2008 through 2017
 * {ODBC Driver 17 for SQL Server} - supports SQL Server 2008 through 2022 (depending on minor version)
-* {ODBC Driver 18 for SQL Server} - supports SQL Server 2012 through 2022 (depending on minor version)
+* {ODBC Driver 18 for SQL Server} - supports SQL Server 2012 through 2025 (depending on minor version)
 
 Note, the "SQL Server Native Client..." and earlier drivers are deprecated and should not be used for new development.
 
