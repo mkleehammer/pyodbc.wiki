@@ -39,3 +39,5 @@ Driver            = your_PostgreSQL_driver
 Database          = your_database_name
 BoolsAsChar       = 0
 ```
+
+The default behavior is to return boolean values as strings.
