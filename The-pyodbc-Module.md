@@ -217,10 +217,13 @@ the epoch; see the documentation of the standard Python time module for details)
     pyodbc.setDecimalSeparator('.')
 
 Sets the decimal separator character used when parsing NUMERIC/DECIMAL values from the
-database, e.g. the "." in "1,234.56".  The default is to use the current locale's
-"[decimal_point](https://docs.python.org/3/library/locale.html#locale.localeconv)"
-value when pyodbc was first imported, or "." if the locale is not available.
-This function overrides the default.
+database as text, e.g. the "." in "1,234.56".  It is used when a connection's
+[decimal_mode](Connection#decimal_mode) is `'locale'`, and in `'binary'` mode for the few
+columns that are read as text (a driver-reported scale outside 0 to 127, or a driver that does
+not support SQL_NUMERIC_STRUCT).  The default is to use the current locale's
+"[decimal_point](https://docs.python.org/3/library/locale.html#locale.localeconv)" value when
+pyodbc was first imported, or "." if the locale is not available.  This function overrides the
+default.
 
 ### getDecimalSeparator()
 

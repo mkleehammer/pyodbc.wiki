@@ -11,6 +11,51 @@ This value can be changed on a connection dynamically (e.g. `cnxn.autocommit = T
 
 Auto-commit typically needs to be True for DDL operations that cannot be rolled-back, e.g. dropping a database.
 
+### decimal_mode
+
+New in 5.5.0.  How DECIMAL and NUMERIC columns are read.  Each mode returns `decimal.Decimal`
+values; they differ in how the value is fetched from the driver.
+
+* `'binary'`: read into a SQL_NUMERIC_STRUCT, a binary format that is not affected by the
+  locale.  This is the default except for PostgreSQL.  The struct holds at most 38 digits, so a
+  value the driver reports does not fit raises `DataError`.  It cannot hold NaN or Infinity
+  either: psqlODBC returns them as 0 without an error, which is why PostgreSQL defaults to
+  `'text'`.
+* `'text'`: read as text, for drivers that never add thousands separators.  The decimal point
+  can be `.` or `,`, whatever the locale, and `NaN`, `Infinity`, and `-Infinity` are read as the
+  `Decimal` special values.  Any other text, such as a thousands separator or a currency
+  symbol, raises `DataError`, so a value is never misread.  This is the default for PostgreSQL,
+  and is as fast as `'binary'`.
+* `'locale'`: read as text and cleaned the way pyodbc did before 5.4: everything except digits,
+  a minus sign, and the separator from [setDecimalSeparator()](The-pyodbc-Module#setdecimalseparator)
+  is removed.  Use this for drivers that add thousands separators or currency symbols.  A
+  driver whose decimal point differs from that separator gives wrong values, for example after
+  `locale.setlocale()` is called after pyodbc is imported.
+
+A connection starts in `'text'` mode when the driver reports a DBMS name (`SQL_DBMS_NAME`)
+starting with "PostgreSQL", and in `'binary'` mode otherwise.  It can be changed at any time:
+
+    cnxn = pyodbc.connect(connection_string)
+    cnxn.decimal_mode = 'locale'
+
+Set it before executing the statements it should apply to.  Changing it while a result is
+being fetched gives a mix of modes for that result.
+
+`True` and `False` are also accepted until pyodbc 6.0, with a `FutureWarning`, and mean the
+same as for `fetch_decimal_as_string`.
+
+### fetch_decimal_as_string
+
+Deprecated in 5.5.0 and will be removed in pyodbc 6.0; use `decimal_mode`.  Reading or setting
+it raises `FutureWarning`.
+
+Added in 5.4.0.  `True` if `decimal_mode` is not `'binary'`.  Setting `True` selects `'locale'`,
+which behaves as `fetch_decimal_as_string = True` did in 5.4.0, unless `decimal_mode` is already
+`'text'`, which is left alone.  Setting `False` selects `'binary'`.
+
+On PostgreSQL, code that set this to `True` can simply remove the line: the default,
+`'text'`, reads every value correctly.
+
 ### searchescape
 The ODBC search pattern escape character, as returned by [SQLGetInfo](https://msdn.microsoft.com/en-us/library/ms711681%28v=vs.85%29.aspx)(SQL\_SEARCH\_PATTERN\_ESCAPE), used to escape special characters such as '%' and ''. These are driver specific.
 
