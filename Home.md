@@ -5,6 +5,7 @@
   * [FileMaker Pro](Connecting-to-FileMaker-Pro)
   * [Google BigQuery](Connecting-to-Google-BigQuery)
   * [Hive from Ubuntu / Debian](Connecting-to-Hive-from-Ubuntu-Debian)
+  * [Informix](Connecting-to-Informix)
   * [Microsoft Access](Connecting-to-Microsoft-Access)
   * [Microsoft Excel](Connecting-to-Microsoft-Excel)
   * [Microsoft SQL Server from Windows](Connecting-to-SQL-Server-from-Windows)
